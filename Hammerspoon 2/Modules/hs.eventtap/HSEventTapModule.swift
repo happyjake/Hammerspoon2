@@ -43,12 +43,12 @@ import Synchronization
 
     /// Construct a keyboard event from a numeric macOS virtual key code.
     ///
-    /// Supplying modifiers replaces the modifier state on the event. Omit them to
-    /// keep the current state, or pass an empty array to clear it. Invalid arguments
-    /// raise a TypeError.
+    /// Supplying modifiers replaces the modifier state on the event. Omit them or
+    /// pass null to keep the current state. Pass an empty array to clear it.
+    /// Invalid arguments raise a TypeError.
     /// - Parameter keyCode: {number} A macOS virtual key code, such as 105 for F13.
     /// - Parameter isDown: {boolean} True for key down, false for key up.
-    /// - Parameter mods?: {string[]} Modifier names: 'cmd', 'ctrl', 'alt'/'option', 'shift', 'fn'.
+    /// - Parameter mods?: {string[] | null} Modifier names: 'cmd', 'ctrl', 'alt'/'option', 'shift', 'fn'.
     /// - Returns: {HSEventTapEvent | null} The keyboard event, or null if event creation fails.
     /// - Example:
     /// ```js
@@ -192,6 +192,10 @@ import Synchronization
     private var createdTaps: [HSEventTap] = []
     private var pendingCallbacks: [UUID: JSValue] = [:]
     var chordDispatcher = ChordDispatcher()
+    var makeKeyboardEvent: (CGKeyCode, Bool) -> CGEvent? = { code, isDown in
+        let source = CGEventSource(stateID: .hidSystemState)
+        return CGEvent(keyboardEventSource: source, virtualKey: code, keyDown: isDown)
+    }
 
     private var isAlive: Bool {
         !isShutDown && !cancelScope.isCancelled && !Self.isEngineRetired(engineID)
@@ -334,8 +338,7 @@ import Synchronization
             flags.insert(modifier.flag)
         }
 
-        let source = CGEventSource(stateID: .hidSystemState)
-        guard let event = CGEvent(keyboardEventSource: source, virtualKey: code, keyDown: isDown.toBool()) else {
+        guard let event = makeKeyboardEvent(code, isDown.toBool()) else {
             AKError("\(method): failed to create CGEvent for key code \(code)")
             return JSValue(nullIn: context)
         }

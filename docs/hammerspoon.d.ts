@@ -2258,15 +2258,15 @@ Requires Accessibility permission (active event taps; keyboard monitoring may al
 
     /**
      * Construct a keyboard event from a numeric macOS virtual key code.
-Supplying modifiers replaces the modifier state on the event. Omit them to
-keep the current state, or pass an empty array to clear it. Invalid arguments
-raise a TypeError.
+Supplying modifiers replaces the modifier state on the event. Omit them or
+pass null to keep the current state. Pass an empty array to clear it.
+Invalid arguments raise a TypeError.
      * @param keyCode A macOS virtual key code, such as 105 for F13.
      * @param isDown True for key down, false for key up.
      * @param mods Modifier names: 'cmd', 'ctrl', 'alt'/'option', 'shift', 'fn'.
      * @returns The keyboard event, or null if event creation fails.
      */
-    function makeKeyEventWithCode(keyCode: number, isDown: boolean, mods?: string[]): HSEventTapEvent | null;
+    function makeKeyEventWithCode(keyCode: number, isDown: boolean, mods?: string[] | null): HSEventTapEvent | null;
 
     /**
      * Synthesise a key stroke: press the modifiers + key, hold, then release.
@@ -2357,12 +2357,17 @@ Requires Accessibility permission (active event taps). Returns false if permissi
 /**
  * A keyboard event created by hs.eventtap.makeKeyEventWithCode().
  */
-declare class HSEventTapEvent {
+interface HSEventTapEvent {
     /**
      * Post this event to the global HID stream. Calls post in order and wait
 for queued chord strokes to finish. Session event taps can observe it.
      */
     post(): void;
+
+    /**
+     * The type name, "HSEventTapEvent".
+     */
+    readonly typeName: string;
 
     /**
      * Numeric event type (10 for key down, 11 for key up).

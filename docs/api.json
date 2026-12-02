@@ -5221,8 +5221,8 @@
           "name": "makeKeyEventWithCode",
           "signature": "func makeKeyEventWithCode(_ keyCode: JSValue, _ isDown: JSValue, _ mods: JSValue) -> JSValue",
           "isStatic": false,
-          "rawDocumentation": "Construct a keyboard event from a numeric macOS virtual key code.\n\nSupplying modifiers replaces the modifier state on the event. Omit them to\nkeep the current state, or pass an empty array to clear it. Invalid arguments\nraise a TypeError.\n- Parameter keyCode: {number} A macOS virtual key code, such as 105 for F13.\n- Parameter isDown: {boolean} True for key down, false for key up.\n- Parameter mods?: {string[]} Modifier names: 'cmd', 'ctrl', 'alt'/'option', 'shift', 'fn'.\n- Returns: {HSEventTapEvent | null} The keyboard event, or null if event creation fails.\n- Example:\n```js\nconst down = hs.eventtap.makeKeyEventWithCode(105, true, [])\nconst up = hs.eventtap.makeKeyEventWithCode(105, false, [])\nif (down && up) {\n  down.post()\n  up.post()\n}\n```",
-          "description": "Construct a keyboard event from a numeric macOS virtual key code.\nSupplying modifiers replaces the modifier state on the event. Omit them to\nkeep the current state, or pass an empty array to clear it. Invalid arguments\nraise a TypeError.",
+          "rawDocumentation": "Construct a keyboard event from a numeric macOS virtual key code.\n\nSupplying modifiers replaces the modifier state on the event. Omit them or\npass null to keep the current state. Pass an empty array to clear it.\nInvalid arguments raise a TypeError.\n- Parameter keyCode: {number} A macOS virtual key code, such as 105 for F13.\n- Parameter isDown: {boolean} True for key down, false for key up.\n- Parameter mods?: {string[] | null} Modifier names: 'cmd', 'ctrl', 'alt'/'option', 'shift', 'fn'.\n- Returns: {HSEventTapEvent | null} The keyboard event, or null if event creation fails.\n- Example:\n```js\nconst down = hs.eventtap.makeKeyEventWithCode(105, true, [])\nconst up = hs.eventtap.makeKeyEventWithCode(105, false, [])\nif (down && up) {\n  down.post()\n  up.post()\n}\n```",
+          "description": "Construct a keyboard event from a numeric macOS virtual key code.\nSupplying modifiers replaces the modifier state on the event. Omit them or\npass null to keep the current state. Pass an empty array to clear it.\nInvalid arguments raise a TypeError.",
           "params": [
             {
               "name": "keyCode",
@@ -5243,7 +5243,7 @@
               "type": "JSValue",
               "description": "Modifier names: 'cmd', 'ctrl', 'alt'/'option', 'shift', 'fn'.",
               "optional": true,
-              "tsType": "string[]"
+              "tsType": "string[] | null"
             }
           ],
           "returns": {
@@ -5526,6 +5526,7 @@
         {
           "name": "HSEventTapEventAPI",
           "type": "typedef",
+          "instanceOnly": true,
           "rawDocumentation": "A keyboard event created by hs.eventtap.makeKeyEventWithCode().",
           "description": "A keyboard event created by hs.eventtap.makeKeyEventWithCode().",
           "methods": [
@@ -5546,10 +5547,22 @@
               ],
               "source": "swift",
               "filePath": "Hammerspoon 2/Modules/hs.eventtap/HSEventTapEvent.swift",
-              "lineNumber": 23
+              "lineNumber": 27
             }
           ],
           "properties": [
+            {
+              "name": "typeName",
+              "signature": "var typeName: String { get }",
+              "rawDocumentation": "The type name, \"HSEventTapEvent\".",
+              "description": "The type name, \"HSEventTapEvent\".",
+              "tsType": null,
+              "notes": [],
+              "examples": [],
+              "source": "swift",
+              "filePath": "Hammerspoon 2/Modules/hs.eventtap/HSEventTapEvent.swift",
+              "lineNumber": 9
+            },
             {
               "name": "code",
               "signature": "var code: Int { get }",
@@ -5560,7 +5573,7 @@
               "examples": [],
               "source": "swift",
               "filePath": "Hammerspoon 2/Modules/hs.eventtap/HSEventTapEvent.swift",
-              "lineNumber": 8
+              "lineNumber": 12
             },
             {
               "name": "keyCode",
@@ -5572,7 +5585,7 @@
               "examples": [],
               "source": "swift",
               "filePath": "Hammerspoon 2/Modules/hs.eventtap/HSEventTapEvent.swift",
-              "lineNumber": 11
+              "lineNumber": 15
             },
             {
               "name": "rawFlags",
@@ -5584,7 +5597,7 @@
               "examples": [],
               "source": "swift",
               "filePath": "Hammerspoon 2/Modules/hs.eventtap/HSEventTapEvent.swift",
-              "lineNumber": 14
+              "lineNumber": 18
             }
           ]
         }
@@ -21716,5 +21729,5 @@
       "types": []
     }
   ],
-  "generatedAt": "2026-12-02T08:33:55.498Z"
+  "generatedAt": "2026-12-02T10:02:00.425Z"
 }

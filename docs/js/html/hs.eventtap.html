@@ -138,9 +138,9 @@ media.start()</code></pre>
         <h3><a href="#makeKeyEventWithCode">hs.eventtap.makeKeyEventWithCode(keyCode, isDown, mods) -> HSEventTapEvent | null</a></h3>
 
         <div class="description">Construct a keyboard event from a numeric macOS virtual key code.
-Supplying modifiers replaces the modifier state on the event. Omit them to
-keep the current state, or pass an empty array to clear it. Invalid arguments
-raise a TypeError.</div>
+Supplying modifiers replaces the modifier state on the event. Omit them or
+pass null to keep the current state. Pass an empty array to clear it.
+Invalid arguments raise a TypeError.</div>
 
         <div class="card-section-label">Declaration</div>
         <pre><code class="language-javascript">hs.eventtap.makeKeyEventWithCode(keyCode, isDown, mods) -> HSEventTapEvent | null</code></pre>

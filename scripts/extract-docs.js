@@ -29,6 +29,7 @@ const OUTPUT_COMBINED_DIR = path.join(OUTPUT_JSON_DIR, 'combined');
 const MODULE_NAME_OVERRIDES = {
     'hs.filesystem': 'hs.fs',
 };
+const INSTANCE_ONLY_MARKER = '@instanceOnly';
 
 /**
  * Check if documentation contains SKIP_DOCS marker
@@ -98,7 +99,8 @@ function parseSwiftFile(filePath, repoRoot) {
             }
         }
 
-        const rawProtocolDoc = protocolDoc.join('\n');
+        const instanceOnly = protocolDoc.some(line => line.trim() === INSTANCE_ONLY_MARKER);
+        const rawProtocolDoc = protocolDoc.filter(line => line.trim() !== INSTANCE_ONLY_MARKER).join('\n');
         const protocolDescription = formatDocCToJSDoc(rawProtocolDoc);
 
         // Skip this protocol if it has SKIP_DOCS marker
@@ -125,6 +127,7 @@ function parseSwiftFile(filePath, repoRoot) {
         const protocol = {
             name: protocolName,
             type: isType ? 'typedef' : 'protocol',
+            ...(instanceOnly && isType ? { instanceOnly: true } : {}),
             rawDocumentation: rawProtocolDoc,
             description: protocolDescription,
             methods: [],
@@ -336,7 +339,8 @@ function parseSwiftFile(filePath, repoRoot) {
             const trimmed = line.trim();
             if (trimmed.startsWith('///')) {
                 // Remove /// and exactly one space (if present), but preserve any additional indentation
-                moduleDoc.unshift(line.replace(/^[^\S\r\n]*\/\/\/\s?/, ''));
+                const docLine = line.replace(/^[^\S\r\n]*\/\/\/\s?/, '');
+                if (docLine.trim() !== INSTANCE_ONLY_MARKER) moduleDoc.unshift(docLine);
             } else if (trimmed && !trimmed.startsWith('//')) {
                 // Stop if we hit a non-comment, non-empty line
                 break;

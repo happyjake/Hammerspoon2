@@ -214,12 +214,13 @@ function generateTypeDefinition(protocol) {
     output += ` */\n`;
 
     if (protocol.type === 'typedef') {
-        // HSTypeAPI protocols: static methods as class, properties as interface
-        output += `declare class ${typeName} {\n`;
+        // Factory-only types use a type declaration with no global runtime value.
+        const declaration = protocol.instanceOnly ? 'interface' : 'declare class';
+        output += `${declaration} ${typeName} {\n`;
 
         // Constructor if there's an init method
         const initMethod = (protocol.methods || []).find(m => m.name === 'init');
-        if (initMethod) {
+        if (initMethod && !protocol.instanceOnly) {
             output += `    /**\n`;
             if (initMethod.description) {
                 output += `     * ${escapeDocComment(initMethod.description)}\n`;
@@ -237,9 +238,9 @@ function generateTypeDefinition(protocol) {
             output += `    constructor(${params});\n\n`;
         }
 
-        // Static methods
+        // Methods
         for (const method of protocol.methods || []) {
-            if (method.name === 'init') continue; // Already handled as constructor
+            if (method.name === 'init' || (protocol.instanceOnly && method.isStatic)) continue;
 
             output += `    /**\n`;
             if (method.description) {

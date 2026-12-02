@@ -171,9 +171,17 @@ struct HSEventTapIntegrationTests {
     }
 
     @Test("makeKeyEventWithCode constructs key-down and key-up events with the requested flags")
-    func testMakeKeyEventWithCode() {
+    func testMakeKeyEventWithCode() throws {
         let h = JSTestHarness()
         h.loadModule(HSEventTapModule.self, as: "eventtap")
+        let module = try #require(h.eval("hs.eventtap") as? HSEventTapModule)
+        let source = try #require(CGEventSource(stateID: .privateState))
+        let heldShift: CGEventFlags = [.maskShift, CGEventFlags(rawValue: UInt64(NX_DEVICELSHIFTKEYMASK))]
+        module.makeKeyboardEvent = { code, isDown in
+            let event = CGEvent(keyboardEventSource: source, virtualKey: code, keyDown: isDown)
+            event?.flags = heldShift
+            return event
+        }
         h.eval("""
             const make = (isDown, mods) => hs.eventtap.makeKeyEventWithCode(105, isDown, mods);
             const down = make(true, ['cmd', 'ctrl', 'option', 'shift', 'fn']);
@@ -182,6 +190,8 @@ struct HSEventTapIntegrationTests {
             """)
         #expect(!h.hasException)
         h.expectTrue("typeof down.post === 'function'")
+        h.expectTrue("typeof HSEventTapEvent === 'undefined'")
+        h.expectEqual("down.typeName", "HSEventTapEvent")
         h.expectEqual("down.keyCode", 105)
         h.expectEqual("up.keyCode", 105)
         h.expectEqual("down.code", Int(CGEventType.keyDown.rawValue))
@@ -189,10 +199,11 @@ struct HSEventTapIntegrationTests {
         h.expectEqual("inherited.keyCode", 105)
 
         let modifiers: CGEventFlags = [.maskCommand, .maskControl, .maskAlternate, .maskShift, .maskSecondaryFn]
-        let allModifiers = modifiers.union(.maskAlphaShift)
+        let allModifiers = modifiers.union([.maskAlphaShift, heldShift])
         let mask = Int(allModifiers.rawValue)
         h.expectEqual("down.rawFlags & \(mask)", Int(modifiers.rawValue))
         h.expectEqual("up.rawFlags & \(mask)", 0)
+        h.expectEqual("inherited.rawFlags & \(mask)", Int(heldShift.rawValue))
     }
 
     @Test("makeKeyEventWithCode rejects invalid arguments and leaves JavaScript usable")

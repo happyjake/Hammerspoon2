@@ -3,7 +3,11 @@ import Foundation
 import JavaScriptCore
 
 /// A keyboard event created by hs.eventtap.makeKeyEventWithCode().
+/// @instanceOnly
 @objc protocol HSEventTapEventAPI: HSTypeAPI, JSExport {
+    /// The type name, "HSEventTapEvent".
+    @objc var typeName: String { get }
+
     /// Numeric event type (10 for key down, 11 for key up).
     @objc var code: Int { get }
 
