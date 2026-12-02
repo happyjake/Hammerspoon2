@@ -66,6 +66,9 @@
     <li>
         <a href="HSEventTap.html">HSEventTap</a>
     </li>
+    <li>
+        <a href="HSEventTapEvent.html">HSEventTapEvent</a>
+    </li>
 </ul>
 
 <h2 class="section-heading">Properties</h2>
@@ -128,7 +131,63 @@ const media = hs.eventtap.make([&#39;systemDefined&#39;], e =&gt; {
 media.start()</code></pre>
 
         <div class="source-link">
-            <a href="https://github.com/cmsj/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.eventtap/HSEventTapModule.swift#L38" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.eventtap/HSEventTapModule.swift:38</a>
+            <a href="https://github.com/cmsj/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.eventtap/HSEventTapModule.swift#L42" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.eventtap/HSEventTapModule.swift:42</a>
+        </div>
+    </div>
+    <div class="method" id="makeKeyEventWithCode">
+        <h3><a href="#makeKeyEventWithCode">hs.eventtap.makeKeyEventWithCode(keyCode, isDown, mods) -> HSEventTapEvent | null</a></h3>
+
+        <div class="description">Construct a keyboard event from a numeric macOS virtual key code.
+Supplying modifiers replaces the modifier state on the event. Omit them to
+keep the current state, or pass an empty array to clear it. Invalid arguments
+raise a TypeError.</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.eventtap.makeKeyEventWithCode(keyCode, isDown, mods) -> HSEventTapEvent | null</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="param-name">keyCode</td>
+                    <td class="param-type">JSValue</td>
+                    <td class="param-desc">A macOS virtual key code, such as 105 for F13.</td>
+                </tr>
+                <tr>
+                    <td class="param-name">isDown</td>
+                    <td class="param-type">JSValue</td>
+                    <td class="param-desc">True for key down, false for key up.</td>
+                </tr>
+                <tr>
+                    <td class="param-name">mods</td>
+                    <td class="param-type">JSValue</td>
+                    <td class="param-desc">Modifier names: &#39;cmd&#39;, &#39;ctrl&#39;, &#39;alt&#39;/&#39;option&#39;, &#39;shift&#39;, &#39;fn&#39;.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">HSEventTapEvent | null</div>
+        <div class="return-desc">The keyboard event, or null if event creation fails.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const down = hs.eventtap.makeKeyEventWithCode(105, true, [])
+const up = hs.eventtap.makeKeyEventWithCode(105, false, [])
+if (down &amp;&amp; up) {
+  down.post()
+  up.post()
+}</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/cmsj/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.eventtap/HSEventTapModule.swift#L62" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.eventtap/HSEventTapModule.swift:62</a>
         </div>
     </div>
     <div class="method" id="keyStroke">
@@ -165,7 +224,7 @@ app — the clipboard gets set but the paste never lands.</div>
                 <tr>
                     <td class="param-name">key</td>
                     <td class="param-type">string</td>
-                    <td class="param-desc">Key name, e.g. &#39;v&#39;</td>
+                    <td class="param-desc">Key name, e.g. &#39;v&#39; or &#39;f13&#39;. Function keys &#39;f1&#39; through &#39;f20&#39; are supported.</td>
                 </tr>
                 <tr>
                     <td class="param-name">delay</td>
@@ -184,7 +243,7 @@ app — the clipboard gets set but the paste never lands.</div>
 hs.eventtap.keyStroke([&#39;cmd&#39;], &#39;v&#39;, 10000)   // 10 ms hold</code></pre>
 
         <div class="source-link">
-            <a href="https://github.com/cmsj/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.eventtap/HSEventTapModule.swift#L62" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.eventtap/HSEventTapModule.swift:62</a>
+            <a href="https://github.com/cmsj/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.eventtap/HSEventTapModule.swift#L82" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.eventtap/HSEventTapModule.swift:82</a>
         </div>
     </div>
     <div class="method" id="chordStroke">
@@ -198,9 +257,9 @@ Events are validated synchronously and then built and posted in order on a share
 background serial queue (with ~5 ms between modifier transitions and `delay`
 hold), so this method returns immediately without stalling Hammerspoon&#39;s main
 run-loop event taps. Synchronous posters (`keyStroke`, `typeText`, `leftClick`,
-`scrollWheel`) wait for the queue to drain before posting, which blocks the main
-thread and may compress an overlapped chord&#39;s delivery; sequence follow-up work
-with `callback` when chord timing must be preserved.</div>
+`scrollWheel`, and a keyboard event&#39;s `post()`) wait for the queue to drain before
+posting, which blocks the main thread and may compress an overlapped chord&#39;s delivery.
+Sequence follow-up work with `callback` when chord timing must be preserved.</div>
 
         <div class="card-section-label">Declaration</div>
         <pre><code class="language-javascript">hs.eventtap.chordStroke(mods, key, delay, callback) -> None</code></pre>
@@ -250,7 +309,7 @@ hs.eventtap.chordStroke([&#39;alt&#39;, &#39;cmd&#39;], &#39;9&#39;, 10000, () =
 })</code></pre>
 
         <div class="source-link">
-            <a href="https://github.com/cmsj/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.eventtap/HSEventTapModule.swift#L88" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.eventtap/HSEventTapModule.swift:88</a>
+            <a href="https://github.com/cmsj/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.eventtap/HSEventTapModule.swift#L108" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.eventtap/HSEventTapModule.swift:108</a>
         </div>
     </div>
     <div class="method" id="scrollWheel">
@@ -300,7 +359,7 @@ independent of keyboard focus — so this scrolls whatever the mouse is over.</d
 hs.eventtap.scrollWheel(0, 3, &#39;line&#39;)      // scroll up 3 lines</code></pre>
 
         <div class="source-link">
-            <a href="https://github.com/cmsj/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.eventtap/HSEventTapModule.swift#L65" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.eventtap/HSEventTapModule.swift:65</a>
+            <a href="https://github.com/cmsj/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.eventtap/HSEventTapModule.swift#L121" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.eventtap/HSEventTapModule.swift:121</a>
         </div>
     </div>
     <div class="method" id="leftClick">
@@ -346,7 +405,7 @@ Defaults to 200000 (200 ms), matching upstream Hammerspoon&#39;s `hs.eventtap.le
 hs.eventtap.leftClick({ x: 800, y: 450 }, 10000)  // 10 ms hold</code></pre>
 
         <div class="source-link">
-            <a href="https://github.com/cmsj/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.eventtap/HSEventTapModule.swift#L78" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.eventtap/HSEventTapModule.swift:78</a>
+            <a href="https://github.com/cmsj/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.eventtap/HSEventTapModule.swift#L134" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.eventtap/HSEventTapModule.swift:134</a>
         </div>
     </div>
     <div class="method" id="typeText">
@@ -383,7 +442,7 @@ hs.eventtap.leftClick({ x: 800, y: 450 }, 10000)  // 10 ms hold</code></pre>
         <pre><code class="language-js">hs.eventtap.typeText(&#39;Hello!&#39;)</code></pre>
 
         <div class="source-link">
-            <a href="https://github.com/cmsj/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.eventtap/HSEventTapModule.swift#L86" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.eventtap/HSEventTapModule.swift:86</a>
+            <a href="https://github.com/cmsj/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.eventtap/HSEventTapModule.swift#L142" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.eventtap/HSEventTapModule.swift:142</a>
         </div>
     </div>
         </main>

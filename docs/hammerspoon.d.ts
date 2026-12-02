@@ -2257,6 +2257,18 @@ Requires Accessibility permission (active event taps; keyboard monitoring may al
     function makeTap(eventTypes: string[], callback: any): HSEventTap;
 
     /**
+     * Construct a keyboard event from a numeric macOS virtual key code.
+Supplying modifiers replaces the modifier state on the event. Omit them to
+keep the current state, or pass an empty array to clear it. Invalid arguments
+raise a TypeError.
+     * @param keyCode A macOS virtual key code, such as 105 for F13.
+     * @param isDown True for key down, false for key up.
+     * @param mods Modifier names: 'cmd', 'ctrl', 'alt'/'option', 'shift', 'fn'.
+     * @returns The keyboard event, or null if event creation fails.
+     */
+    function makeKeyEventWithCode(keyCode: number, isDown: boolean, mods?: string[]): HSEventTapEvent | null;
+
+    /**
      * Synthesise a key stroke: press the modifiers + key, hold, then release.
 Waits for any queued or in-flight `chordStroke` to finish before posting so
 keys are not typed while chord modifiers are still down. Overlapping a
@@ -2267,7 +2279,7 @@ and keyUp. Defaults to 200000 (200 ms), matching upstream Hammerspoon's
 `hs.eventtap.keyStroke`. A zero/too-short hold is frequently dropped by the target
 app — the clipboard gets set but the paste never lands.
      * @param mods Array of modifier strings, e.g. ['cmd']
-     * @param key Key name, e.g. 'v'
+     * @param key Key name, e.g. 'v' or 'f13'. Function keys 'f1' through 'f20' are supported.
      * @param delay Optional number of microseconds the key is held between keyDown
      */
     function keyStroke(mods: string[], key: string, delay: any): void;
@@ -2281,9 +2293,9 @@ Events are validated synchronously and then built and posted in order on a share
 background serial queue (with ~5 ms between modifier transitions and `delay`
 hold), so this method returns immediately without stalling Hammerspoon's main
 run-loop event taps. Synchronous posters (`keyStroke`, `typeText`, `leftClick`,
-`scrollWheel`) wait for the queue to drain before posting, which blocks the main
-thread and may compress an overlapped chord's delivery; sequence follow-up work
-with `callback` when chord timing must be preserved.
+`scrollWheel`, and a keyboard event's `post()`) wait for the queue to drain before
+posting, which blocks the main thread and may compress an overlapped chord's delivery.
+Sequence follow-up work with `callback` when chord timing must be preserved.
      * @param mods Array of modifier strings (`'ctrl'`, `'shift'`, `'alt'`/`'opt'`, `'cmd'`, `'fn'`)
      * @param key Key name, e.g. `'9'`
      * @param delay Optional number of microseconds the key is held between `keyDown` and `keyUp`. Defaults to 200000 (200 ms), matching `keyStroke`.
@@ -2339,6 +2351,33 @@ Requires Accessibility permission (active event taps). Returns false if permissi
      * Whether the tap is currently running.
      */
     readonly isRunning: boolean;
+
+}
+
+/**
+ * A keyboard event created by hs.eventtap.makeKeyEventWithCode().
+ */
+declare class HSEventTapEvent {
+    /**
+     * Post this event to the global HID stream. Calls post in order and wait
+for queued chord strokes to finish. Session event taps can observe it.
+     */
+    post(): void;
+
+    /**
+     * Numeric event type (10 for key down, 11 for key up).
+     */
+    readonly code: number;
+
+    /**
+     * The event's macOS virtual key code.
+     */
+    readonly keyCode: number;
+
+    /**
+     * The event's raw Core Graphics modifier flags.
+     */
+    readonly rawFlags: number;
 
 }
 
@@ -2747,6 +2786,19 @@ declare namespace hs.hash {
      * @returns Hexadecimal HMAC-SHA512
      */
     function hmacSHA512(key: string, data: string): string;
+
+}
+
+/**
+ * Read system state for the current macOS session.
+ */
+declare namespace hs.host {
+    /**
+     * Read the time since the last input event in the current session.
+This synchronous query requires no permissions.
+     * @returns Seconds since the last keyboard, mouse, or other HID input event.
+     */
+    function idleTime(): number;
 
 }
 

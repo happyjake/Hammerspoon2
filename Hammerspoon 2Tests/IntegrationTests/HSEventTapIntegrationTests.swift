@@ -170,6 +170,58 @@ struct HSEventTapIntegrationTests {
         #expect(result as? Bool == true)
     }
 
+    @Test("makeKeyEventWithCode constructs key-down and key-up events with the requested flags")
+    func testMakeKeyEventWithCode() {
+        let h = JSTestHarness()
+        h.loadModule(HSEventTapModule.self, as: "eventtap")
+        h.eval("""
+            const make = (isDown, mods) => hs.eventtap.makeKeyEventWithCode(105, isDown, mods);
+            const down = make(true, ['cmd', 'ctrl', 'option', 'shift', 'fn']);
+            const up = make(false, []);
+            const inherited = hs.eventtap.makeKeyEventWithCode(105, true);
+            """)
+        #expect(!h.hasException)
+        h.expectTrue("typeof down.post === 'function'")
+        h.expectEqual("down.keyCode", 105)
+        h.expectEqual("up.keyCode", 105)
+        h.expectEqual("down.code", Int(CGEventType.keyDown.rawValue))
+        h.expectEqual("up.code", Int(CGEventType.keyUp.rawValue))
+        h.expectEqual("inherited.keyCode", 105)
+
+        let modifiers: CGEventFlags = [.maskCommand, .maskControl, .maskAlternate, .maskShift, .maskSecondaryFn]
+        let allModifiers = modifiers.union(.maskAlphaShift)
+        let mask = Int(allModifiers.rawValue)
+        h.expectEqual("down.rawFlags & \(mask)", Int(modifiers.rawValue))
+        h.expectEqual("up.rawFlags & \(mask)", 0)
+    }
+
+    @Test("makeKeyEventWithCode rejects invalid arguments and leaves JavaScript usable")
+    func testMakeKeyEventWithCodeValidation() {
+        let h = JSTestHarness()
+        h.loadModule(HSEventTapModule.self, as: "eventtap")
+        h.expectTrue("""
+            (() => {
+                const make = hs.eventtap.makeKeyEventWithCode.bind(hs.eventtap);
+                const throwsTypeError = (parameter, args) => {
+                    try {
+                        make(...args);
+                        return false;
+                    } catch (e) {
+                        return e instanceof TypeError &&
+                            e.message.includes('hs.eventtap.makeKeyEventWithCode') &&
+                            e.message.includes(parameter);
+                    }
+                };
+                return ['105', true, null, undefined, {}, Symbol(), NaN, Infinity, -1, 105.5, 65536]
+                    .every(code => throwsTypeError('keyCode', [code, true])) &&
+                    throwsTypeError('isDown', [105, 1]) &&
+                    ['cmd', 123, {}, ['cmd', 42], ['invalid'], ['capslock'], Array(1)]
+                    .every(mods => throwsTypeError('mods', [105, true, mods])) &&
+                    make(105, true, null).keyCode === 105;
+            })()
+            """)
+    }
+
     // MARK: - chordStroke
 
     nonisolated private enum RecordedChordAction: Equatable, Sendable {
@@ -262,6 +314,89 @@ struct HSEventTapIntegrationTests {
             makeEvent: makeEvent
         )
         return (h, module, recorder)
+    }
+
+    @Test("constructed events post in call order at the HID tap after an in-flight chord")
+    func testConstructedEventPostingOrder() throws {
+        let chordHolding = DispatchSemaphore(value: 0)
+        let resumeChord = DispatchSemaphore(value: 0)
+        let postAttempted = DispatchSemaphore(value: 0)
+        let rawEventPosted = DispatchSemaphore(value: 0)
+        let (h, _, recorder) = try makeChordHarness(
+            onPost: { event, _ in
+                if event.getIntegerValueField(.keyboardEventKeycode) == 105 {
+                    rawEventPosted.signal()
+                }
+            },
+            onWait: { _, _ in
+                chordHolding.signal()
+                _ = resumeChord.wait(timeout: .now() + .seconds(5))
+            }
+        )
+        defer {
+            resumeChord.signal()
+            HSEventTapModule.drainPostQueue()
+        }
+
+        let signalPostAttempt: @convention(block) () -> Void = { postAttempted.signal() }
+        h.context.setObject(signalPostAttempt, forKeyedSubscript: "__postAttempt" as NSString)
+        h.eval("""
+            const down = hs.eventtap.makeKeyEventWithCode(105, true, ['alt']);
+            const up = hs.eventtap.makeKeyEventWithCode(105, false, ['alt']);
+            hs.eventtap.chordStroke([], 'f1', 10000);
+            """)
+        #expect(!h.hasException)
+        try #require(chordHolding.wait(timeout: .now() + .seconds(2)) == .success)
+
+        DispatchQueue.global().async {
+            defer { resumeChord.signal() }
+            if postAttempted.wait(timeout: .now() + .seconds(2)) == .success {
+                _ = rawEventPosted.wait(timeout: .now() + .milliseconds(100))
+            }
+        }
+        h.eval("""
+            __postAttempt();
+            down.post();
+            up.post();
+            hs.eventtap.keyStroke([], 'f2', 0);
+            hs.eventtap.chordStroke([], 'f3', 0);
+            """)
+        #expect(!h.hasException)
+        HSEventTapModule.drainPostQueue()
+
+        let modifierMask: CGEventFlags = [.maskAlphaShift, .maskCommand, .maskControl, .maskAlternate, .maskShift, .maskSecondaryFn]
+        let posts = recorder.actions.compactMap { action -> RecordedChordAction? in
+            guard case let .post(tap, type, keyCode, flags) = action else { return nil }
+            return .post(tap: tap, type: type, keyCode: keyCode, flags: flags.intersection(modifierMask))
+        }
+        #expect(posts == [
+            .post(tap: .cghidEventTap, type: .keyDown, keyCode: 122, flags: []),
+            .post(tap: .cghidEventTap, type: .keyUp, keyCode: 122, flags: []),
+            .post(tap: .cghidEventTap, type: .keyDown, keyCode: 105, flags: .maskAlternate),
+            .post(tap: .cghidEventTap, type: .keyUp, keyCode: 105, flags: .maskAlternate),
+            .post(tap: .cghidEventTap, type: .keyDown, keyCode: 120, flags: []),
+            .post(tap: .cghidEventTap, type: .keyUp, keyCode: 120, flags: []),
+            .post(tap: .cghidEventTap, type: .keyDown, keyCode: 99, flags: []),
+            .post(tap: .cghidEventTap, type: .keyUp, keyCode: 99, flags: []),
+        ])
+    }
+
+    @Test("keyStroke posts F13 through F20 by name")
+    func testExtendedFunctionKeyStrokes() throws {
+        let (h, _, recorder) = try makeChordHarness()
+        h.eval("""
+            for (let key = 13; key <= 20; key++) {
+                hs.eventtap.keyStroke([], 'f' + key, 0);
+            }
+            """)
+        #expect(!h.hasException)
+        let codes: [CGKeyCode] = [105, 107, 113, 106, 64, 79, 80, 90]
+        #expect(recorder.actions == codes.flatMap { code in
+            [
+                .post(tap: .cghidEventTap, type: .keyDown, keyCode: code, flags: []),
+                .post(tap: .cghidEventTap, type: .keyUp, keyCode: code, flags: []),
+            ]
+        })
     }
 
     @Test("chordStroke exists and validates arguments without posting events")

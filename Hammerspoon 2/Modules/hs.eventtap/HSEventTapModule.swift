@@ -41,6 +41,26 @@ import Synchronization
     /// ```
     @objc(make::) func makeTap(_ eventTypes: JSValue, _ callback: JSValue) -> HSEventTap?
 
+    /// Construct a keyboard event from a numeric macOS virtual key code.
+    ///
+    /// Supplying modifiers replaces the modifier state on the event. Omit them to
+    /// keep the current state, or pass an empty array to clear it. Invalid arguments
+    /// raise a TypeError.
+    /// - Parameter keyCode: {number} A macOS virtual key code, such as 105 for F13.
+    /// - Parameter isDown: {boolean} True for key down, false for key up.
+    /// - Parameter mods?: {string[]} Modifier names: 'cmd', 'ctrl', 'alt'/'option', 'shift', 'fn'.
+    /// - Returns: {HSEventTapEvent | null} The keyboard event, or null if event creation fails.
+    /// - Example:
+    /// ```js
+    /// const down = hs.eventtap.makeKeyEventWithCode(105, true, [])
+    /// const up = hs.eventtap.makeKeyEventWithCode(105, false, [])
+    /// if (down && up) {
+    ///   down.post()
+    ///   up.post()
+    /// }
+    /// ```
+    @objc(makeKeyEventWithCode:::) func makeKeyEventWithCode(_ keyCode: JSValue, _ isDown: JSValue, _ mods: JSValue) -> JSValue
+
     /// Synthesise a key stroke: press the modifiers + key, hold, then release.
     ///
     /// Waits for any queued or in-flight `chordStroke` to finish before posting so
@@ -49,7 +69,7 @@ import Synchronization
     /// finishes, which can compress the chord's timing at Hammerspoon's own event
     /// taps; sequence inside `chordStroke`'s completion callback if timing matters.
     /// - Parameter mods: {string[]} Array of modifier strings, e.g. ['cmd']
-    /// - Parameter key: Key name, e.g. 'v'
+    /// - Parameter key: Key name, e.g. 'v' or 'f13'. Function keys 'f1' through 'f20' are supported.
     /// - Parameter delay: Optional number of microseconds the key is held between keyDown
     ///   and keyUp. Defaults to 200000 (200 ms), matching upstream Hammerspoon's
     ///   `hs.eventtap.keyStroke`. A zero/too-short hold is frequently dropped by the target
@@ -70,9 +90,9 @@ import Synchronization
     /// background serial queue (with ~5 ms between modifier transitions and `delay`
     /// hold), so this method returns immediately without stalling Hammerspoon's main
     /// run-loop event taps. Synchronous posters (`keyStroke`, `typeText`, `leftClick`,
-    /// `scrollWheel`) wait for the queue to drain before posting, which blocks the main
-    /// thread and may compress an overlapped chord's delivery; sequence follow-up work
-    /// with `callback` when chord timing must be preserved.
+    /// `scrollWheel`, and a keyboard event's `post()`) wait for the queue to drain before
+    /// posting, which blocks the main thread and may compress an overlapped chord's delivery.
+    /// Sequence follow-up work with `callback` when chord timing must be preserved.
     /// - Parameter mods: {string[]} Array of modifier strings (`'ctrl'`, `'shift'`, `'alt'`/`'opt'`, `'cmd'`, `'fn'`)
     /// - Parameter key: Key name, e.g. `'9'`
     /// - Parameter delay?: {number} Optional number of microseconds the key is held between `keyDown` and `keyUp`. Defaults to 200000 (200 ms), matching `keyStroke`.
@@ -291,6 +311,45 @@ import Synchronization
         return t
     }
 
+    @objc(makeKeyEventWithCode:::) func makeKeyEventWithCode(_ keyCode: JSValue, _ isDown: JSValue, _ mods: JSValue) -> JSValue {
+        let method = "hs.eventtap.makeKeyEventWithCode"
+        let context = keyCode.context!
+        guard keyCode.isNumber, let code = CGKeyCode(exactly: keyCode.toDouble()) else {
+            context.throwTypeError("\(method): parameter 'keyCode' must be an integer from 0 to \(CGKeyCode.max)")
+            return JSValue(undefinedIn: context)
+        }
+        guard isDown.isBoolean else {
+            context.throwTypeError("\(method): parameter 'isDown' must be a boolean")
+            return JSValue(undefinedIn: context)
+        }
+        guard let modifierNames = mods.toOptionalStringArray(method: method, parameter: "mods") else {
+            return JSValue(undefinedIn: context)
+        }
+        var flags: CGEventFlags = []
+        for name in modifierNames ?? [] {
+            guard let modifier = ChordModifier(rawValue: name == "option" ? "alt" : name) else {
+                context.throwTypeError("\(method): parameter 'mods' contains unknown modifier '\(name)'")
+                return JSValue(undefinedIn: context)
+            }
+            flags.insert(modifier.flag)
+        }
+
+        let source = CGEventSource(stateID: .hidSystemState)
+        guard let event = CGEvent(keyboardEventSource: source, virtualKey: code, keyDown: isDown.toBool()) else {
+            AKError("\(method): failed to create CGEvent for key code \(code)")
+            return JSValue(nullIn: context)
+        }
+        if modifierNames != nil {
+            event.flags = event.flags.subtracting(Self.keyEventModifierMask).union(flags)
+        }
+        let post = chordDispatcher.post
+        let keyEvent = HSEventTapEvent(cgEvent: event) { event in
+            Self.waitForPostQueue()
+            post(event, .cghidEventTap)
+        }
+        return JSValue(object: keyEvent, in: context)
+    }
+
     @objc(keyStroke:::) func keyStroke(_ mods: JSValue, _ key: String, _ delay: JSValue) {
         guard let bridgedMods = mods.toStringArray(method: "hs.eventtap.keyStroke", parameter: "mods") else {
             return
@@ -301,15 +360,11 @@ import Synchronization
         }
 
         var flags: CGEventFlags = []
-        for m in bridgedMods {
-            switch m.lowercased() {
-            case "cmd", "command":    flags.insert(.maskCommand)
-            case "ctrl", "control":   flags.insert(.maskControl)
-            case "alt", "opt", "option": flags.insert(.maskAlternate)
-            case "shift":             flags.insert(.maskShift)
-            case "fn":                flags.insert(.maskSecondaryFn)
-            default:
-                AKWarning("hs.eventtap.keyStroke: unknown modifier '\(m)'")
+        for name in bridgedMods {
+            if let modifier = ChordModifier.parse(name) {
+                flags.insert(modifier.flag)
+            } else {
+                AKWarning("hs.eventtap.keyStroke: unknown modifier '\(name)'")
             }
         }
 
@@ -511,11 +566,21 @@ import Synchronization
         // Function keys
         "f1": 122, "f2": 120, "f3": 99, "f4": 118, "f5": 96, "f6": 97,
         "f7": 98, "f8": 100, "f9": 101, "f10": 109, "f11": 103, "f12": 111,
+        "f13": 105, "f14": 107, "f15": 113, "f16": 106,
+        "f17": 64, "f18": 79, "f19": 80, "f20": 90,
     ]
 
     // MARK: - Chord sequence & key-code helpers
 
-    private enum ChordModifier: CaseIterable {
+    private static let keyEventModifierMask = CGEventFlags([
+        .maskAlphaShift, .maskCommand, .maskControl, .maskAlternate, .maskShift, .maskSecondaryFn,
+        CGEventFlags(rawValue: UInt64(NX_DEVICELCTLKEYMASK | NX_DEVICERCTLKEYMASK |
+                                      NX_DEVICELSHIFTKEYMASK | NX_DEVICERSHIFTKEYMASK |
+                                      NX_DEVICELALTKEYMASK | NX_DEVICERALTKEYMASK |
+                                      NX_DEVICELCMDKEYMASK | NX_DEVICERCMDKEYMASK))
+    ])
+
+    private enum ChordModifier: String, CaseIterable {
         case ctrl, shift, alt, cmd, fn
 
         var keyCode: CGKeyCode {
@@ -528,14 +593,26 @@ import Synchronization
             }
         }
 
-        var flags: CGEventFlags {
+        var flag: CGEventFlags {
             switch self {
-            case .ctrl:  return CGEventFlags(rawValue: CGEventFlags.maskControl.rawValue | UInt64(NX_DEVICELCTLKEYMASK))
-            case .shift: return CGEventFlags(rawValue: CGEventFlags.maskShift.rawValue | UInt64(NX_DEVICELSHIFTKEYMASK))
-            case .alt:   return CGEventFlags(rawValue: CGEventFlags.maskAlternate.rawValue | UInt64(NX_DEVICELALTKEYMASK))
-            case .cmd:   return CGEventFlags(rawValue: CGEventFlags.maskCommand.rawValue | UInt64(NX_DEVICELCMDKEYMASK))
+            case .ctrl:  return .maskControl
+            case .shift: return .maskShift
+            case .alt:   return .maskAlternate
+            case .cmd:   return .maskCommand
             case .fn:    return .maskSecondaryFn
             }
+        }
+
+        var flags: CGEventFlags {
+            let deviceMask: UInt64
+            switch self {
+            case .ctrl:  deviceMask = UInt64(NX_DEVICELCTLKEYMASK)
+            case .shift: deviceMask = UInt64(NX_DEVICELSHIFTKEYMASK)
+            case .alt:   deviceMask = UInt64(NX_DEVICELALTKEYMASK)
+            case .cmd:   deviceMask = UInt64(NX_DEVICELCMDKEYMASK)
+            case .fn:    deviceMask = 0
+            }
+            return flag.union(CGEventFlags(rawValue: deviceMask))
         }
 
         static func parse(_ name: String) -> ChordModifier? {

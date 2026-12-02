@@ -5215,13 +5215,57 @@
           ],
           "source": "swift",
           "filePath": "Hammerspoon 2/Modules/hs.eventtap/HSEventTapModule.swift",
-          "lineNumber": 38
+          "lineNumber": 42
+        },
+        {
+          "name": "makeKeyEventWithCode",
+          "signature": "func makeKeyEventWithCode(_ keyCode: JSValue, _ isDown: JSValue, _ mods: JSValue) -> JSValue",
+          "isStatic": false,
+          "rawDocumentation": "Construct a keyboard event from a numeric macOS virtual key code.\n\nSupplying modifiers replaces the modifier state on the event. Omit them to\nkeep the current state, or pass an empty array to clear it. Invalid arguments\nraise a TypeError.\n- Parameter keyCode: {number} A macOS virtual key code, such as 105 for F13.\n- Parameter isDown: {boolean} True for key down, false for key up.\n- Parameter mods?: {string[]} Modifier names: 'cmd', 'ctrl', 'alt'/'option', 'shift', 'fn'.\n- Returns: {HSEventTapEvent | null} The keyboard event, or null if event creation fails.\n- Example:\n```js\nconst down = hs.eventtap.makeKeyEventWithCode(105, true, [])\nconst up = hs.eventtap.makeKeyEventWithCode(105, false, [])\nif (down && up) {\n  down.post()\n  up.post()\n}\n```",
+          "description": "Construct a keyboard event from a numeric macOS virtual key code.\nSupplying modifiers replaces the modifier state on the event. Omit them to\nkeep the current state, or pass an empty array to clear it. Invalid arguments\nraise a TypeError.",
+          "params": [
+            {
+              "name": "keyCode",
+              "type": "JSValue",
+              "description": "A macOS virtual key code, such as 105 for F13.",
+              "optional": false,
+              "tsType": "number"
+            },
+            {
+              "name": "isDown",
+              "type": "JSValue",
+              "description": "True for key down, false for key up.",
+              "optional": false,
+              "tsType": "boolean"
+            },
+            {
+              "name": "mods",
+              "type": "JSValue",
+              "description": "Modifier names: 'cmd', 'ctrl', 'alt'/'option', 'shift', 'fn'.",
+              "optional": true,
+              "tsType": "string[]"
+            }
+          ],
+          "returns": {
+            "type": "HSEventTapEvent | null",
+            "description": "The keyboard event, or null if event creation fails."
+          },
+          "notes": [],
+          "examples": [
+            {
+              "lang": "js",
+              "code": "const down = hs.eventtap.makeKeyEventWithCode(105, true, [])\nconst up = hs.eventtap.makeKeyEventWithCode(105, false, [])\nif (down && up) {\n  down.post()\n  up.post()\n}"
+            }
+          ],
+          "source": "swift",
+          "filePath": "Hammerspoon 2/Modules/hs.eventtap/HSEventTapModule.swift",
+          "lineNumber": 62
         },
         {
           "name": "keyStroke",
           "signature": "func keyStroke(_ mods: JSValue, _ key: String, _ delay: JSValue)",
           "isStatic": false,
-          "rawDocumentation": "Synthesise a key stroke: press the modifiers + key, hold, then release.\n\nWaits for any queued or in-flight `chordStroke` to finish before posting so\nkeys are not typed while chord modifiers are still down. Overlapping a\n`chordStroke` with `keyStroke` blocks the main thread until the chord\nfinishes, which can compress the chord's timing at Hammerspoon's own event\ntaps; sequence inside `chordStroke`'s completion callback if timing matters.\n- Parameter mods: {string[]} Array of modifier strings, e.g. ['cmd']\n- Parameter key: Key name, e.g. 'v'\n- Parameter delay: Optional number of microseconds the key is held between keyDown\n  and keyUp. Defaults to 200000 (200 ms), matching upstream Hammerspoon's\n  `hs.eventtap.keyStroke`. A zero/too-short hold is frequently dropped by the target\n  app — the clipboard gets set but the paste never lands.\n- Example:\n```js\nhs.eventtap.keyStroke(['cmd'], 'v')          // 200 ms default hold\nhs.eventtap.keyStroke(['cmd'], 'v', 10000)   // 10 ms hold\n```",
+          "rawDocumentation": "Synthesise a key stroke: press the modifiers + key, hold, then release.\n\nWaits for any queued or in-flight `chordStroke` to finish before posting so\nkeys are not typed while chord modifiers are still down. Overlapping a\n`chordStroke` with `keyStroke` blocks the main thread until the chord\nfinishes, which can compress the chord's timing at Hammerspoon's own event\ntaps; sequence inside `chordStroke`'s completion callback if timing matters.\n- Parameter mods: {string[]} Array of modifier strings, e.g. ['cmd']\n- Parameter key: Key name, e.g. 'v' or 'f13'. Function keys 'f1' through 'f20' are supported.\n- Parameter delay: Optional number of microseconds the key is held between keyDown\n  and keyUp. Defaults to 200000 (200 ms), matching upstream Hammerspoon's\n  `hs.eventtap.keyStroke`. A zero/too-short hold is frequently dropped by the target\n  app — the clipboard gets set but the paste never lands.\n- Example:\n```js\nhs.eventtap.keyStroke(['cmd'], 'v')          // 200 ms default hold\nhs.eventtap.keyStroke(['cmd'], 'v', 10000)   // 10 ms hold\n```",
           "description": "Synthesise a key stroke: press the modifiers + key, hold, then release.\nWaits for any queued or in-flight `chordStroke` to finish before posting so\nkeys are not typed while chord modifiers are still down. Overlapping a\n`chordStroke` with `keyStroke` blocks the main thread until the chord\nfinishes, which can compress the chord's timing at Hammerspoon's own event\ntaps; sequence inside `chordStroke`'s completion callback if timing matters.\nand keyUp. Defaults to 200000 (200 ms), matching upstream Hammerspoon's\n`hs.eventtap.keyStroke`. A zero/too-short hold is frequently dropped by the target\napp — the clipboard gets set but the paste never lands.",
           "params": [
             {
@@ -5234,7 +5278,7 @@
             {
               "name": "key",
               "type": "string",
-              "description": "Key name, e.g. 'v'",
+              "description": "Key name, e.g. 'v' or 'f13'. Function keys 'f1' through 'f20' are supported.",
               "optional": false,
               "tsType": null
             },
@@ -5256,14 +5300,14 @@
           ],
           "source": "swift",
           "filePath": "Hammerspoon 2/Modules/hs.eventtap/HSEventTapModule.swift",
-          "lineNumber": 62
+          "lineNumber": 82
         },
         {
           "name": "chordStroke",
           "signature": "func chordStroke(_ mods: JSValue, _ key: String, _ delay: JSValue, _ callback: JSFunction)",
           "isStatic": false,
-          "rawDocumentation": "Synthesise a chord stroke by pressing each modifier's left key (`flagsChanged`\nwith device-dependent side bits), pressing and releasing the key, then releasing\nthe modifiers in reverse order. Use this instead of `keyStroke` for input methods\nor shortcut recorders that inspect `flagsChanged` or left/right modifier bits.\n\nEvents are validated synchronously and then built and posted in order on a shared\nbackground serial queue (with ~5 ms between modifier transitions and `delay`\nhold), so this method returns immediately without stalling Hammerspoon's main\nrun-loop event taps. Synchronous posters (`keyStroke`, `typeText`, `leftClick`,\n`scrollWheel`) wait for the queue to drain before posting, which blocks the main\nthread and may compress an overlapped chord's delivery; sequence follow-up work\nwith `callback` when chord timing must be preserved.\n- Parameter mods: {string[]} Array of modifier strings (`'ctrl'`, `'shift'`, `'alt'`/`'opt'`, `'cmd'`, `'fn'`)\n- Parameter key: Key name, e.g. `'9'`\n- Parameter delay?: {number} Optional number of microseconds the key is held between `keyDown` and `keyUp`. Defaults to 200000 (200 ms), matching `keyStroke`.\n- Parameter callback?: {() => void} Optional completion callback invoked on the main thread after the final modifier release is posted. Dropped if the module or JS context shuts down before it runs.\n- Example:\n```js\nhs.eventtap.chordStroke(['alt', 'cmd'], '9')                        // 200 ms default hold\nhs.eventtap.chordStroke(['alt', 'cmd'], '9', 10000)                 // 10 ms hold\nhs.eventtap.chordStroke(['alt', 'cmd'], '9', 10000, () => {\n  hs.eventtap.keyStroke(['cmd'], 'v')\n})\n```",
-          "description": "Synthesise a chord stroke by pressing each modifier's left key (`flagsChanged`\nwith device-dependent side bits), pressing and releasing the key, then releasing\nthe modifiers in reverse order. Use this instead of `keyStroke` for input methods\nor shortcut recorders that inspect `flagsChanged` or left/right modifier bits.\nEvents are validated synchronously and then built and posted in order on a shared\nbackground serial queue (with ~5 ms between modifier transitions and `delay`\nhold), so this method returns immediately without stalling Hammerspoon's main\nrun-loop event taps. Synchronous posters (`keyStroke`, `typeText`, `leftClick`,\n`scrollWheel`) wait for the queue to drain before posting, which blocks the main\nthread and may compress an overlapped chord's delivery; sequence follow-up work\nwith `callback` when chord timing must be preserved.",
+          "rawDocumentation": "Synthesise a chord stroke by pressing each modifier's left key (`flagsChanged`\nwith device-dependent side bits), pressing and releasing the key, then releasing\nthe modifiers in reverse order. Use this instead of `keyStroke` for input methods\nor shortcut recorders that inspect `flagsChanged` or left/right modifier bits.\n\nEvents are validated synchronously and then built and posted in order on a shared\nbackground serial queue (with ~5 ms between modifier transitions and `delay`\nhold), so this method returns immediately without stalling Hammerspoon's main\nrun-loop event taps. Synchronous posters (`keyStroke`, `typeText`, `leftClick`,\n`scrollWheel`, and a keyboard event's `post()`) wait for the queue to drain before\nposting, which blocks the main thread and may compress an overlapped chord's delivery.\nSequence follow-up work with `callback` when chord timing must be preserved.\n- Parameter mods: {string[]} Array of modifier strings (`'ctrl'`, `'shift'`, `'alt'`/`'opt'`, `'cmd'`, `'fn'`)\n- Parameter key: Key name, e.g. `'9'`\n- Parameter delay?: {number} Optional number of microseconds the key is held between `keyDown` and `keyUp`. Defaults to 200000 (200 ms), matching `keyStroke`.\n- Parameter callback?: {() => void} Optional completion callback invoked on the main thread after the final modifier release is posted. Dropped if the module or JS context shuts down before it runs.\n- Example:\n```js\nhs.eventtap.chordStroke(['alt', 'cmd'], '9')                        // 200 ms default hold\nhs.eventtap.chordStroke(['alt', 'cmd'], '9', 10000)                 // 10 ms hold\nhs.eventtap.chordStroke(['alt', 'cmd'], '9', 10000, () => {\n  hs.eventtap.keyStroke(['cmd'], 'v')\n})\n```",
+          "description": "Synthesise a chord stroke by pressing each modifier's left key (`flagsChanged`\nwith device-dependent side bits), pressing and releasing the key, then releasing\nthe modifiers in reverse order. Use this instead of `keyStroke` for input methods\nor shortcut recorders that inspect `flagsChanged` or left/right modifier bits.\nEvents are validated synchronously and then built and posted in order on a shared\nbackground serial queue (with ~5 ms between modifier transitions and `delay`\nhold), so this method returns immediately without stalling Hammerspoon's main\nrun-loop event taps. Synchronous posters (`keyStroke`, `typeText`, `leftClick`,\n`scrollWheel`, and a keyboard event's `post()`) wait for the queue to drain before\nposting, which blocks the main thread and may compress an overlapped chord's delivery.\nSequence follow-up work with `callback` when chord timing must be preserved.",
           "params": [
             {
               "name": "mods",
@@ -5304,7 +5348,7 @@
           ],
           "source": "swift",
           "filePath": "Hammerspoon 2/Modules/hs.eventtap/HSEventTapModule.swift",
-          "lineNumber": 88
+          "lineNumber": 108
         },
         {
           "name": "scrollWheel",
@@ -5345,7 +5389,7 @@
           ],
           "source": "swift",
           "filePath": "Hammerspoon 2/Modules/hs.eventtap/HSEventTapModule.swift",
-          "lineNumber": 65
+          "lineNumber": 121
         },
         {
           "name": "leftClick",
@@ -5379,7 +5423,7 @@
           ],
           "source": "swift",
           "filePath": "Hammerspoon 2/Modules/hs.eventtap/HSEventTapModule.swift",
-          "lineNumber": 78
+          "lineNumber": 134
         },
         {
           "name": "typeText",
@@ -5406,7 +5450,7 @@
           ],
           "source": "swift",
           "filePath": "Hammerspoon 2/Modules/hs.eventtap/HSEventTapModule.swift",
-          "lineNumber": 86
+          "lineNumber": 142
         }
       ],
       "properties": [],
@@ -5476,6 +5520,71 @@
               "source": "swift",
               "filePath": "Hammerspoon 2/Modules/hs.eventtap/HSEventTap.swift",
               "lineNumber": 35
+            }
+          ]
+        },
+        {
+          "name": "HSEventTapEventAPI",
+          "type": "typedef",
+          "rawDocumentation": "A keyboard event created by hs.eventtap.makeKeyEventWithCode().",
+          "description": "A keyboard event created by hs.eventtap.makeKeyEventWithCode().",
+          "methods": [
+            {
+              "name": "post",
+              "signature": "func post()",
+              "isStatic": false,
+              "rawDocumentation": "Post this event to the global HID stream. Calls post in order and wait\nfor queued chord strokes to finish. Session event taps can observe it.\n- Example:\n```js\nconst release = hs.eventtap.makeKeyEventWithCode(105, false, [])\nrelease?.post()\n```",
+              "description": "Post this event to the global HID stream. Calls post in order and wait\nfor queued chord strokes to finish. Session event taps can observe it.",
+              "params": [],
+              "returns": null,
+              "notes": [],
+              "examples": [
+                {
+                  "lang": "js",
+                  "code": "const release = hs.eventtap.makeKeyEventWithCode(105, false, [])\nrelease?.post()"
+                }
+              ],
+              "source": "swift",
+              "filePath": "Hammerspoon 2/Modules/hs.eventtap/HSEventTapEvent.swift",
+              "lineNumber": 23
+            }
+          ],
+          "properties": [
+            {
+              "name": "code",
+              "signature": "var code: Int { get }",
+              "rawDocumentation": "Numeric event type (10 for key down, 11 for key up).",
+              "description": "Numeric event type (10 for key down, 11 for key up).",
+              "tsType": null,
+              "notes": [],
+              "examples": [],
+              "source": "swift",
+              "filePath": "Hammerspoon 2/Modules/hs.eventtap/HSEventTapEvent.swift",
+              "lineNumber": 8
+            },
+            {
+              "name": "keyCode",
+              "signature": "var keyCode: Int { get }",
+              "rawDocumentation": "The event's macOS virtual key code.",
+              "description": "The event's macOS virtual key code.",
+              "tsType": null,
+              "notes": [],
+              "examples": [],
+              "source": "swift",
+              "filePath": "Hammerspoon 2/Modules/hs.eventtap/HSEventTapEvent.swift",
+              "lineNumber": 11
+            },
+            {
+              "name": "rawFlags",
+              "signature": "var rawFlags: Int { get }",
+              "rawDocumentation": "The event's raw Core Graphics modifier flags.",
+              "description": "The event's raw Core Graphics modifier flags.",
+              "tsType": null,
+              "notes": [],
+              "examples": [],
+              "source": "swift",
+              "filePath": "Hammerspoon 2/Modules/hs.eventtap/HSEventTapEvent.swift",
+              "lineNumber": 14
             }
           ]
         }
@@ -6906,6 +7015,37 @@
       "types": [],
       "description": "Module for hashing and encoding operations",
       "rawDocumentation": "Module for hashing and encoding operations"
+    },
+    {
+      "name": "hs.host",
+      "methods": [
+        {
+          "name": "idleTime",
+          "signature": "func idleTime() -> Double",
+          "isStatic": false,
+          "rawDocumentation": "Read the time since the last input event in the current session.\nThis synchronous query requires no permissions.\n- Returns: Seconds since the last keyboard, mouse, or other HID input event.\n- Example:\n```js\nconst idleSeconds = hs.host.idleTime()\n```",
+          "description": "Read the time since the last input event in the current session.\nThis synchronous query requires no permissions.",
+          "params": [],
+          "returns": {
+            "type": "number",
+            "description": "Seconds since the last keyboard, mouse, or other HID input event."
+          },
+          "notes": [],
+          "examples": [
+            {
+              "lang": "js",
+              "code": "const idleSeconds = hs.host.idleTime()"
+            }
+          ],
+          "source": "swift",
+          "filePath": "Hammerspoon 2/Modules/hs.host/HSHostModule.swift",
+          "lineNumber": 14
+        }
+      ],
+      "properties": [],
+      "types": [],
+      "description": "Read system state for the current macOS session.",
+      "rawDocumentation": "Read system state for the current macOS session."
     },
     {
       "name": "hs.hotkey",
@@ -21576,5 +21716,5 @@
       "types": []
     }
   ],
-  "generatedAt": "2026-10-28T09:28:27.257Z"
+  "generatedAt": "2026-12-02T08:33:55.498Z"
 }

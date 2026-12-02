@@ -48,6 +48,7 @@ import JavaScriptCoreExtras
     @objc var eventtap: HSEventTapModule { get }
     @objc var fs: HSFSModule { get }
     @objc var hashing: HSHashModule { get }
+    @objc var host: HSHostModule { get }
     @objc var hotkey: HSHotkeyModule { get }
     @objc var http: HSHttpModule { get }
     @objc var httpserver: HSHttpServerModule { get }
@@ -175,6 +176,7 @@ import JavaScriptCoreExtras
     @objc var eventtap: HSEventTapModule { get { getOrCreate(name: "eventtap", type: HSEventTapModule.self)}}
     @objc var fs: HSFSModule { get { getOrCreate(name: "fs", type: HSFSModule.self)}}
     @objc var hashing: HSHashModule { get { getOrCreate(name: "hashing", type: HSHashModule.self)}}
+    @objc var host: HSHostModule { get { getOrCreate(name: "host", type: HSHostModule.self)}}
     @objc var hotkey: HSHotkeyModule { get { getOrCreate(name: "hotkey", type: HSHotkeyModule.self)}}
     @objc var http: HSHttpModule { get { getOrCreate(name: "http", type: HSHttpModule.self)}}
     @objc var httpserver: HSHttpServerModule { get { getOrCreate(name: "httpserver", type: HSHttpServerModule.self)}}
