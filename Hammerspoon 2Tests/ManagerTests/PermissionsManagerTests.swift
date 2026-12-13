@@ -25,6 +25,9 @@ struct PermissionsTypeMetadataTests {
             .inputMonitoring,
             .calendar,
             .reminders,
+            .bluetooth,
+            .fullDiskAccess,
+            .automation,
         ]
         #expect(PermissionsType.allCases == expected)
     }
@@ -134,5 +137,44 @@ struct PermissionsTypeMetadataTests {
         let descs = PermissionsType.allCases.map { $0.permissionDescription }
         let uniqueDescs = Set(descs)
         #expect(descs.count == uniqueDescs.count, "All descriptions should be unique")
+    }
+}
+
+struct PermissionsFullDiskAccessTests {
+    @Test("fullDiskAccessProbePaths includes user TCC.db, system TCC.db, Safari Bookmarks, and TimeMachine")
+    func testProbePaths() {
+        let paths = PermissionsManager.fullDiskAccessProbePaths(homeDirectory: "/Users/example")
+        #expect(paths.contains("/Users/example/Library/Application Support/com.apple.TCC/TCC.db"))
+        #expect(paths.contains("/Library/Application Support/com.apple.TCC/TCC.db"))
+        #expect(paths.contains("/Users/example/Library/Safari/Bookmarks.plist"))
+        #expect(paths.contains("/Library/Preferences/com.apple.TimeMachine.plist"))
+    }
+
+    @Test("hasFullDiskAccess falls through missing user TCC.db to later readable probe path (macOS 27)")
+    func testFallbackOnMissingFirstPath() throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("hs2-fda-test-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        let missing = dir.appendingPathComponent("missing-TCC.db").path
+        let readable = dir.appendingPathComponent("readable-probe.plist").path
+        try Data("ok".utf8).write(to: URL(fileURLWithPath: readable))
+
+        #expect(PermissionsManager.hasFullDiskAccess(probing: [missing, readable]) == true)
+    }
+
+    @Test("hasFullDiskAccess returns false when all probe paths are missing or unreadable")
+    func testAllMissingReturnsFalse() throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("hs2-fda-none-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        let unreadable = dir.appendingPathComponent("unreadable.db").path
+        try Data("secret".utf8).write(to: URL(fileURLWithPath: unreadable))
+        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: unreadable)
+        defer { try? FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: unreadable) }
+
+        let missing = dir.appendingPathComponent("does-not-exist.db").path
+        #expect(PermissionsManager.hasFullDiskAccess(probing: [missing, unreadable]) == false)
     }
 }

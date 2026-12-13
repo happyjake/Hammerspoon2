@@ -372,13 +372,29 @@ class PermissionsManager: NSObject {
 
     // MARK: - Bluetooth / Full Disk Access / Automation helpers
 
-    /// Full Disk Access has no API. The user TCC database is readable by exactly the
-    /// processes that hold it, so opening it for reading is the honest probe.
-    nonisolated static func hasFullDiskAccess() -> Bool {
-        let path = NSHomeDirectory() + "/Library/Application Support/com.apple.TCC/TCC.db"
-        guard let handle = FileHandle(forReadingAtPath: path) else { return false }
-        try? handle.close()
-        return true
+    /// Paths gated by Full Disk Access. macOS 27 moved the per-user TCC database out of
+    /// `~/Library/Application Support/com.apple.TCC/TCC.db` (making that path `ENOENT` even
+    /// with FDA), while the system TCC database and Safari/TimeMachine files remain readable
+    /// iff Full Disk Access is granted. Probe them in order so the check works across macOS
+    /// versions and fresh accounts that have never opened Safari.
+    nonisolated static func fullDiskAccessProbePaths(homeDirectory: String = NSHomeDirectory()) -> [String] {
+        [
+            homeDirectory + "/Library/Application Support/com.apple.TCC/TCC.db",
+            "/Library/Application Support/com.apple.TCC/TCC.db",
+            homeDirectory + "/Library/Safari/Bookmarks.plist",
+            homeDirectory + "/Library/Safari/CloudTabs.db",
+            "/Library/Preferences/com.apple.TimeMachine.plist",
+        ]
+    }
+
+    nonisolated static func hasFullDiskAccess(probing paths: [String]? = nil) -> Bool {
+        for path in (paths ?? fullDiskAccessProbePaths()) {
+            if let handle = FileHandle(forReadingAtPath: path) {
+                try? handle.close()
+                return true
+            }
+        }
+        return false
     }
 
     enum AutomationStatus {
