@@ -84,6 +84,14 @@ import Darwin
         super.init()
         let f = Darwin.open(path, O_RDWR | O_NOCTTY | O_NONBLOCK)
         guard f >= 0 else { return nil }
+        // Exclusive use: while this port is open, another process's open() of the same tty
+        // fails with EBUSY instead of sharing the byte stream (esptool reading flash beside a
+        // probe aborted mid-transfer, 2026-12-21). It does not stop a process that already had
+        // the port open; callers check that themselves. TIOCEXCL is _IO('t', 13), a function-like
+        // macro Swift does not import.
+        if ioctl(f, UInt(0x2000_740d)) != 0 {
+            AKWarning("hs.serial: TIOCEXCL failed on \(path): errno \(errno)")
+        }
         fd = f
         configureRaw()
         startReadLoop()
@@ -249,6 +257,9 @@ import Darwin
         stopWriteSource()
         writeBuffer.removeAll(keepingCapacity: false)
         writeOffset = 0
+        // The fd itself closes later, in the read source's cancel handler: give up exclusive use
+        // now (TIOCNXCL, _IO('t', 14)) so a tool may open the port as soon as close() returns.
+        _ = ioctl(f, UInt(0x2000_740e))
         if let src = readSource {
             readSource = nil
             src.cancel()                   // cancel handler performs Darwin.close(f)

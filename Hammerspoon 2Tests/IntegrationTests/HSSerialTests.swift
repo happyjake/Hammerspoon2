@@ -180,6 +180,36 @@ struct HSSerialTests {
         harness.expectTrue("port.isOpen === false")
     }
 
+    // A pty slave ignores TIOCEXCL on macOS (the ioctl succeeds and a second open still works),
+    // so this needs a real IOSerialFamily device nobody else holds, e.g.
+    // HS2_SERIAL_EXCL_PATH=/dev/cu.Bluetooth-Incoming-Port.
+    @Test("open() takes the port exclusively: another open() fails with EBUSY until close()",
+          .enabled(if: ProcessInfo.processInfo.environment["HS2_SERIAL_EXCL_PATH"] != nil))
+    func testOpenIsExclusive() {
+        let slavePath = ProcessInfo.processInfo.environment["HS2_SERIAL_EXCL_PATH"] ?? ""
+
+        // Control arm: before hs.serial opens it, a second open succeeds.
+        let before = Darwin.open(slavePath, O_RDWR | O_NOCTTY | O_NONBLOCK)
+        #expect(before >= 0)
+        if before >= 0 { Darwin.close(before) }
+
+        let harness = JSTestHarness()
+        harness.loadModule(HSSerialModule.self, as: "serial")
+        harness.eval("var __exclPort = hs.serial.open('\(slavePath)')")
+        harness.expectTrue("__exclPort != null && __exclPort.isOpen === true")
+
+        let during = Darwin.open(slavePath, O_RDWR | O_NOCTTY | O_NONBLOCK)
+        let duringErr = errno
+        #expect(during < 0)
+        #expect(duringErr == EBUSY)
+        if during >= 0 { Darwin.close(during) }
+
+        harness.eval("__exclPort.close()")
+        let after = Darwin.open(slavePath, O_RDWR | O_NOCTTY | O_NONBLOCK)
+        #expect(after >= 0)
+        if after >= 0 { Darwin.close(after) }
+    }
+
     // onLine delivers asynchronously off a background reader; that async
     // hop isn't serviced by the local GUI test host's run loop (the lines
     // never arrive within the wait), so this hangs/fails locally even though
