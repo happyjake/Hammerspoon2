@@ -155,6 +155,11 @@ import JavaScriptCore
 
     // MARK: - relieve
 
+    /// Asks malloc to give memory back, and says how much it released. Tests put a stand-in
+    /// here: on current macOS the real call releases nothing and can return within one tick of
+    /// the clock, so neither its result nor its duration shows that it ran.
+    var mallocRelief: () -> Int = { malloc_zone_pressure_relief(nil, 0) }
+
     func relieve(_ opts: JSValue?) -> [String: Any] {
         guard let treatments = convertJSArguments("hs.memory.relieve()", { try Treatments(opts) }) else {
             return [:]
@@ -178,7 +183,7 @@ import JavaScriptCore
         var reliefMs = 0.0
         if treatments.malloc {
             reliefMs = HSMemoryNative.milliseconds {
-                released = malloc_zone_pressure_relief(nil, 0)
+                released = mallocRelief()
             }
         }
 

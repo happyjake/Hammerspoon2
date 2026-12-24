@@ -125,7 +125,17 @@ struct HSMemoryIntegrationTests {
 
     @Test("relieve() applies the treatments its options name, call after call")
     func testTreatmentOptionsAndRepeatedCalls() {
-        check(makeHarness(), """
+        // A stand-in for malloc's relief, which says it released 4096 bytes: the real one
+        // releases nothing and is too quick to time, so it cannot show whether it was asked.
+        let module = HSMemoryModule(engineID: UUID())
+        var reliefCalls = 0
+        module.mallocRelief = {
+            reliefCalls += 1
+            return 4096
+        }
+        let harness = JSTestHarness()
+        harness.loadModule(module, as: "memory")
+        check(harness, """
             (() => {
                 const options = [undefined, null, {}, {gc: false}, {malloc: false},
                     {gc: false, malloc: false}, {gc: true, malloc: true}, {shrink: false},
@@ -143,13 +153,15 @@ struct HSMemoryIntegrationTests {
                         if (opts?.gc === false && r.gcMs !== 0) return false;
                         if (opts?.gc !== false && r.gcMs <= 0) return false;
                         if (opts?.malloc === false && (r.mallocReleased !== 0 || r.reliefMs !== 0)) return false;
-                        if (opts?.malloc !== false && r.reliefMs <= 0) return false;
+                        if (opts?.malloc !== false && r.mallocReleased !== 4096) return false;
                     }
                 }
                 const r = hs.memory.relieve();
                 return r.footprintAfter > 0 && Object.keys(r).sort().join(',') === keys;
             })()
             """)
+        // 9 option sets, 2 of which turn malloc off, 3 times over, and the final call
+        #expect(reliefCalls == 7 * 3 + 1)
     }
 
     @Test("relieve({shrink: true}) says whether the VM can shrink, and JavaScript goes on working")
@@ -162,7 +174,7 @@ struct HSMemoryIntegrationTests {
         check(harness, """
             Number.isFinite(shrinkReport.shrinkMs) && shrinkReport.shrinkMs >= 0 &&
                 (shrinkReport.shrinkAvailable || shrinkReport.shrinkMs === 0) &&
-                shrinkReport.mallocReleased >= 0 && shrinkReport.reliefMs > 0 &&
+                shrinkReport.mallocReleased >= 0 && shrinkReport.reliefMs >= 0 &&
                 shrinkReport.footprintBefore > 0 && shrinkReport.footprintAfterGC > 0 &&
                 shrinkReport.footprintAfter > 0
             """)
