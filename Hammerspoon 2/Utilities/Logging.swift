@@ -105,33 +105,35 @@ nonisolated func AKLog(_ level: HammerspoonLogType, _ msg: String, imagePNG: Dat
     }
 }
 
+// Fork: every message below is logged with `privacy: .public`. The unified log would otherwise
+// show `<private>`, and the fleet's health checks read these lines with `log show`.
 @_documentation(visibility: private)
 nonisolated func AKInfo(_ msg: String) {
-    Logger.Hammerspoon.info("\(msg)")
+    Logger.Hammerspoon.info("\(msg, privacy: .public)")
     AKLog(.Info, msg)
 }
 
 @_documentation(visibility: private)
 nonisolated func AKWarning(_ msg: String) {
-    Logger.Hammerspoon.warning("\(msg)")
+    Logger.Hammerspoon.warning("\(msg, privacy: .public)")
     AKLog(.Warning, msg)
 }
 
 @_documentation(visibility: private)
 nonisolated func AKError(_ msg: String) {
-    Logger.Hammerspoon.error("\(msg)")
+    Logger.Hammerspoon.error("\(msg, privacy: .public)")
     AKLog(.Error, msg)
 }
 
 @_documentation(visibility: private)
 nonisolated func AKDebug(_ msg: String) {
-    Logger.Hammerspoon.debug("\(msg)")
+    Logger.Hammerspoon.debug("\(msg, privacy: .public)")
     AKLog(.Debug, msg)
 }
 
 @_documentation(visibility: private)
 nonisolated func AKConsole(_ msg: String, imagePNG: Data? = nil) {
-    Logger.Hammerspoon.info("JS Console: \(msg)")
+    Logger.Hammerspoon.info("JS Console: \(msg, privacy: .public)")
     AKLog(.Console, msg, imagePNG: imagePNG)
 }
 
@@ -151,6 +153,6 @@ nonisolated func akSetGarbageLoggingEnabled(_ enabled: Bool) {
 nonisolated func AKGarbage(_ msg: @autoclosure () -> String) {
     guard garbageLoggingGate.load(ordering: .relaxed) else { return }
     let message = msg()
-    Logger.Hammerspoon.debug("\(message)")
+    Logger.Hammerspoon.debug("\(message, privacy: .public)")
     AKLog(.Garbage, message)
 }

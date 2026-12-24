@@ -175,6 +175,7 @@ struct Hammerspoon2App: App {
     @State private var settingsManager = SettingsManager.shared
 
     init() {
+        ForkLaunch.prepare()
         // Start the updater at launch, not on first use of the menu
         _ = AppUpdater.controller
     }
