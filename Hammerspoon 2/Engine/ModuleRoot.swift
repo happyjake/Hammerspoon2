@@ -295,7 +295,9 @@ import JavaScriptCoreExtras
         super.init()
     }
 
-    private func getOrCreate<T>(name: String, type: T.Type) -> T where T: HSModuleAPI {
+    // Fork: internal, not private, so a fork-only module can register itself from its own
+    // directory with an extension of ModuleRoot (see docs/FORK.md).
+    func getOrCreate<T>(name: String, type: T.Type) -> T where T: HSModuleAPI {
         getOrCreate(name: name) { type.init(engineID: engineID) }
     }
 
