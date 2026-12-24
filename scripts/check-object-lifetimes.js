@@ -35,6 +35,13 @@ const ALLOWED = {
     'hs.ax/HSAXModule.swift:watchers': 'internal watcher records, not objects handed to JS',
 };
 
+// Fork: hs.switcher's own records. Their types are named HS*, but none is ever handed to JS.
+// Kept apart from upstream's list above, so that a merge of it has nothing to conflict with.
+Object.assign(ALLOWED, {
+    'hs.switcher/HSSwitcherModule.swift:activeBindings': 'one record per enable() not yet disabled, owned by the module; JS only gets a function that finds it weakly',
+    'hs.switcher/HSWindowRegistry.swift:appsByPid': 'the switcher\'s registry of running applications, internal records',
+});
+
 const COLLECTION = /^\s*private\s+var\s+(\w+)\s*(?::\s*(?:\[[\w.]+\s*:\s*HS\w+\]|Set<HS\w+>|\[HS\w+\])|=\s*(?:\[[\w.]+\s*:\s*HS\w+\]|Set<HS\w+>|\[HS\w+\])\(\))/;
 const SELF_RETAIN = /\bselfRetain\s*=\s*self\b/;
 const REMOVE_ALL_OBJECTS = /\.removeAllObjects\(\)/;
