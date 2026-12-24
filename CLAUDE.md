@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+> Fork: this repository is a fork of upstream Hammerspoon 2. Read `docs/FORK.md` before changing anything: fork code lives in fork-only files.
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## Background
