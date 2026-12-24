@@ -120,7 +120,11 @@ struct JSMenuBuilder {
             // AppKit hides menu item images by default when the app is linked
             // against the macOS 27 SDK, but a menu built from JS that sets
             // `icon` is asking for the image explicitly.
-            item.preferredImageVisibility = .visible
+            // Fork: the deployment target is macOS 26, where the property does
+            // not exist and images are shown without it.
+            if #available(macOS 27.0, *) {
+                item.preferredImageVisibility = .visible
+            }
         }
 
         if let fv = entry.objectForKeyedSubscript("fn"),

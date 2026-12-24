@@ -297,8 +297,12 @@ struct HSMenuBarTests {
             """))
             let menu = try #require(item.makePopUpMenu(from: entries))
             #expect(menu.items[0].image != nil)
-            #expect(menu.items[0].preferredImageVisibility == .visible)
-            #expect(menu.items[1].preferredImageVisibility == .automatic)
+            // Fork: the deployment target is macOS 26, which has no such property
+            // and shows the image without it.
+            if #available(macOS 27.0, *) {
+                #expect(menu.items[0].preferredImageVisibility == .visible)
+                #expect(menu.items[1].preferredImageVisibility == .automatic)
+            }
             #expect(!harness.hasException)
         }
 
