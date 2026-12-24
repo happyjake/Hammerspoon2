@@ -109,6 +109,7 @@ import JavaScriptCore
 
     func shutdown() {
         servers.shutdown()
+        shutdownFetchServers()  // Fork: stops what hs.httpserver.serve() started (HSHTTPServerModule+Fork.swift)
     }
 
     isolated deinit {
