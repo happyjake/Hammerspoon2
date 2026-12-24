@@ -72,8 +72,28 @@
 			</array>
 		</dict>
 	</array>
+	<!-- Fork: every build carries the source commit and date it was made from, so a
+	     fleet of Macs can be compared with `defaults read`. Filled from build settings
+	     passed on the xcodebuild command line; empty otherwise. -->
+	<key>HS2BuildDate</key>
+	<string>$(HS2_BUILD_DATE)</string>
+	<key>HS2SourceCommit</key>
+	<string>$(HS2_SOURCE_COMMIT)</string>
 	<key>NSAccessibilityUsageDescription</key>
 	<string>Hammerspoon 2 requires accessibility permissions to control your Mac</string>
+	<!-- Fork: hs.http may use plain http to loopback and local-network addresses
+	     (an SSH local-forward at http://127.0.0.1 is the case in use). -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<!-- Fork: the service hs.multipeer sessions advertise and browse for. -->
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_voicekb-cs._tcp</string>
+		<string>_voicekb-cs._udp</string>
+	</array>
 	<key>SUFeedURL</key>
 	<string>https://www.hammerspoon.org/2/appcast.xml</string>
 	<key>SUPublicEDKey</key>

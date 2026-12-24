@@ -52,3 +52,13 @@ docs/.placeholder-docs
 .claude/settings.local.json
 
 default.profraw
+
+# Fork: fleet build output (vibecast's scripts/hs2-fleet.sh builds into build-fleet/)
+build-devid/
+build-fleet/
+.claude/scheduled_tasks.lock
+
+# Fork: local code-signing settings hold a personal Apple Developer Team ID. NEVER COMMIT.
+# (build-local.sh and Signing.local.xcconfig.example hold no ID and ARE tracked.)
+Signing.local.xcconfig
+*.local.xcconfig
