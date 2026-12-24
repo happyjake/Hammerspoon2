@@ -154,6 +154,7 @@ import JavaScriptCore
 
     func shutdown() {
         webSockets.shutdown()
+        shutdownRequests()  // Fork: ends what hs.http.request() started (HSHTTPModule+Fork.swift)
     }
 
     isolated deinit {
