@@ -12,6 +12,7 @@
 //
 
 import Testing
+import AppKit
 import Foundation
 import JavaScriptCore
 import JavaScriptCoreExtras
@@ -172,6 +173,48 @@ struct ForkContractTests {
         #expect(harness.evalTypeOf("Response") == "function")
         #expect(harness.evalTypeOf("Response.json") == "function")
         #expect(!harness.hasException)
+    }
+
+    /// The power events vibecast listens for that macOS posts on NSWorkspace's notification
+    /// centre, each with its notification. (`hs.power.on` throws on a name the module does not
+    /// know, and upstream's `WatcherEventNameTests` pins the names; this pins the delivery.)
+    static let workspacePowerEvents: [(notification: NSNotification.Name, event: String)] = [
+        (NSWorkspace.willSleepNotification, "systemWillSleep"),
+        (NSWorkspace.didWakeNotification, "systemDidWake"),
+        (NSWorkspace.willPowerOffNotification, "systemWillPowerOff"),
+        (NSWorkspace.screensDidSleepNotification, "screensDidSleep"),
+        (NSWorkspace.screensDidWakeNotification, "screensDidWake"),
+        (NSWorkspace.sessionDidResignActiveNotification, "sessionDidResignActive"),
+        (NSWorkspace.sessionDidBecomeActiveNotification, "sessionDidBecomeActive"),
+    ]
+
+    @Test("A system sleep, wake or power-off reaches a listener under the name vibecast registers")
+    func testWorkspacePowerEventsReachListeners() async {
+        let harness = JSTestHarness()
+        harness.loadModule(HSPowerModule.self, as: "power")
+        let names = "[" + Self.workspacePowerEvents.map { "'\($0.event)'" }.joined(separator: ", ") + "]"
+        harness.eval("""
+        globalThis.heard = []
+        globalThis.listeners = {}
+        for (const name of \(names)) {
+            listeners[name] = () => heard.push(name)
+            hs.power.on(name, listeners[name])
+        }
+        """)
+        #expect(!harness.hasException)
+
+        // NSWorkspace's centre is local to this process: nothing else on the Mac hears these.
+        // Lock, unlock and the screen saver come on the distributed centre, where a posted
+        // notification reaches every app, the installed Hammerspoon 2 included: not posted here.
+        for (notification, _) in Self.workspacePowerEvents {
+            NSWorkspace.shared.notificationCenter.post(name: notification, object: NSWorkspace.shared)
+        }
+        await harness.waitForAsync { (harness.evalInt("heard.length") ?? 0) >= Self.workspacePowerEvents.count }
+        #expect(harness.evalString("heard.join(',')") == Self.workspacePowerEvents.map(\.event).joined(separator: ","))
+
+        harness.eval("for (const name of \(names)) hs.power.off(name, listeners[name])")
+        harness.expectTrue("hs.power._eventWatcherEmitter._listenerCount === 0")
+        await harness.cleanup()
     }
 
     @Test("A module vibecast must not mistake for the fork's is still upstream's own")

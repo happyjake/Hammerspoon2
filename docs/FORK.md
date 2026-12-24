@@ -93,7 +93,9 @@ Where upstream offers the same capability, the fork uses upstream's and has noth
 own: `hs.window`, `hs.ax`, `hs.ui`, the menu bar item, the application, power and keycodes
 events (`on`/`off`), the CommonJS loader, the permissions panel, the app icon.
 
-`ForkContractTests` pins, against the real bridge, every native name the consumer calls.
+`ForkContractTests` pins, against the real bridge, every native name the consumer calls, and
+that a system sleep, wake or power-off posted on NSWorkspace's centre reaches a listener under
+the event name the consumer registers.
 
 ## Building
 
