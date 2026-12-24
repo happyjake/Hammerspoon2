@@ -12,7 +12,8 @@ import Combine
 // Sparkle supports a single updater per bundle, so everything that needs one shares this.
 @_documentation(visibility: private)
 enum AppUpdater {
-    static let controller = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil)
+    // Fork: ForkUpdateGate refuses every check, so the upstream feed is never consulted.
+    static let controller = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: ForkUpdateGate.shared, userDriverDelegate: nil)
     static var updater: SPUUpdater { controller.updater }
 }
 
