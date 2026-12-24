@@ -2,7 +2,8 @@
 //  HSTaskForkTests.swift
 //  Hammerspoon 2Tests
 //
-//  Fork-only. hs.task.runSync.
+//  Fork-only. hs.task.runSync, and the proof that a finished task gives back its pipe
+//  descriptors when it exits rather than when its wrapper is garbage collected.
 //
 
 import Testing
@@ -27,6 +28,18 @@ struct HSTaskForkTests {
     /// How many file descriptors this process has open
     private func openDescriptorCount() -> Int {
         (0..<getdtablesize()).count { fcntl($0, F_GETFD) != -1 }
+    }
+
+    /// Runs `count` short tasks, a batch at a time, waiting for each batch to finish. Nothing
+    /// keeps a reference to a task, and no collection is forced.
+    private func runTasks(_ count: Int, in harness: JSTestHarness, script: String) async {
+        let batch = 20
+        for _ in 0..<(count / batch) {
+            // `void`, so the script's completion value doesn't hand the test a task to hold
+            autoreleasepool { _ = harness.eval("for (let i = 0; i < \(batch); i++) { \(script) } void 0") }
+            #expect(!harness.hasException)
+            #expect(await harness.waitForTasksToComplete(timeout: 20), "a batch of tasks did not finish")
+        }
     }
 
     // MARK: - runSync
@@ -114,5 +127,32 @@ struct HSTaskForkTests {
         print("HSTaskForkTests descriptors [runSync]: \(before) before, \(after) after 200 runs")
         #expect(!harness.hasException)
         #expect(after - before < 20, "200 runSync calls left \(after - before) descriptors open: \(before) before, \(after) after")
+    }
+
+    // MARK: - Pipe descriptors of a finished task
+
+    // The three shapes vibecast starts tasks in. A task has three pipes; a leak shows as two or
+    // three descriptors per task that stay open until JavaScriptCore next collects. Nothing as
+    // small as these wrappers hurries that along, though the Promises of runAsync sometimes do.
+    @Test("A finished task's pipe descriptors are closed when it exits, not when it is collected", arguments: [
+        ("fire and forget", "hs.task.create('/usr/bin/true', []).start();"),
+        ("with callbacks", "hs.task.create('/bin/echo', ['hi'], function() {}, null, function() {}).start();"),
+        ("runAsync", "hs.task.runAsync('/bin/echo', ['hi'], {});"),
+    ])
+    func testFinishedTasksReleaseTheirPipes(shape: String, script: String) async {
+        let harness = makeHarness()
+        // Whatever the first tasks open once for the process (and never close) is not a leak
+        await runTasks(20, in: harness, script: script)
+        await JSTestHarness.drainMainActorQueue()
+
+        let count = 200
+        let before = openDescriptorCount()
+        await runTasks(count, in: harness, script: script)
+        await JSTestHarness.drainMainActorQueue()
+        let after = openDescriptorCount()
+
+        print("HSTaskForkTests descriptors [\(shape)]: \(before) before, \(after) after \(count) tasks")
+        #expect(after - before < 20, "\(count) finished tasks (\(shape)) left \(after - before) descriptors open: \(before) before, \(after) after")
+        await harness.cleanup()
     }
 }

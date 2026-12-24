@@ -377,7 +377,8 @@ import JavaScriptCoreExtras
             // Called on a background thread, so this wakes blockUntilExit() even though it's
             // blocking the main thread
             exitGroup.leave()
-            guard let self = self else { return }
+            // Fork: no strong `self` on this thread (it could be the last reference); only the
+            // main-actor Task below takes one.
 
             let exitCode = process.terminationStatus
             let terminationReason = process.terminationReason
@@ -583,7 +584,7 @@ import JavaScriptCoreExtras
         stderrEOF = false
 
         stdout.fileHandleForReading.readabilityHandler = { [weak self] handle in
-            guard let self = self else { return }
+            // Fork: no strong `self` on the file handle's queue, as in the terminationHandler
 
             let data = handle.availableData
             guard !data.isEmpty else {
@@ -610,7 +611,7 @@ import JavaScriptCoreExtras
         }
 
         stderr.fileHandleForReading.readabilityHandler = { [weak self] handle in
-            guard let self = self else { return }
+            // Fork: no strong `self` on the file handle's queue, as in the terminationHandler
 
             let data = handle.availableData
             guard !data.isEmpty else {
@@ -641,6 +642,9 @@ import JavaScriptCoreExtras
         guard state == .running, processExited && stdoutEOF && stderrEOF else { return }
         defer {
             state = .finished
+            // Fork: upstream keeps the pipes until this object is garbage collected, which left
+            // three descriptors open per finished task (HSTaskForkTests measures it).
+            releasePipes()
             // After the termination callback, so the output it's given has all been delivered,
             // and after the task is finished, so it reads as not running to the promises' handlers
             resolveExitWaiters()
@@ -657,6 +661,16 @@ import JavaScriptCoreExtras
                 AKError("hs.task: Error in termination callback: \(exception.toString() ?? "unknown error")")
                 context.exception = nil
             }
+        }
+    }
+
+    // Fork: closes this task's ends of its pipes once it has finished. stdin goes through
+    // closeInput(), so it is closed on stdinQueue, behind any write still queued there.
+    private func releasePipes() {
+        closeInput()
+        for handle in [stdoutPipe?.fileHandleForReading, stderrPipe?.fileHandleForReading] {
+            handle?.readabilityHandler = nil
+            try? handle?.close()
         }
     }
 
