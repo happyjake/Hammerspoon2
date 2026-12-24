@@ -226,6 +226,9 @@ import Carbon
         showHotkeys = nil
 
         activeHotkeys.shutdown()
+        // Fork: hs.hotkey.bindDoubleTap's bindings (HSHotkeyModule+Fork.swift) end with the
+        // module too, and an extension has no other way into shutdown().
+        shutdownDoubleTaps()
     }
 
     isolated deinit {
