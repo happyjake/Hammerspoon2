@@ -25,7 +25,7 @@ struct ForkContractTests {
     /// Functions vibecast calls on a module, by the module's name on `hs`
     static let moduleFunctions: [String: [String]] = [
         // Upstream modules, upstream's own members
-        "application": ["frontmost", "runningApplications", "matchingBundleID", "launchOrFocus", "on", "off"],
+        "application": ["frontmost", "runningApplications", "matchingBundleID", "fromPID", "launchOrFocus", "on", "off"],
         "audiodevice": ["allInputDevices"],
         "ax": ["applicationElement", "windowElement", "elementAtPoint", "systemWideElement", "focusedElement", "findByRole"],
         "canvas": ["create"],
