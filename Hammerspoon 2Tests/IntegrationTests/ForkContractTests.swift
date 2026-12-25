@@ -29,6 +29,7 @@ struct ForkContractTests {
         "audiodevice": ["allInputDevices"],
         "ax": ["applicationElement", "windowElement", "elementAtPoint", "systemWideElement", "focusedElement", "findByRole"],
         "canvas": ["create"],
+        "eventtap": ["isSecureInputEnabled", "secureInputPID"],
         "fs": ["read", "write", "append", "exists", "isFile", "isSymlink", "copy", "move", "deletePath", "mkdir",
                "currentDir", "pathToAbsolute", "tempDirectory", "homeDirectory", "attributes", "symlink", "readlink", "list"],
         "hashing": ["sha256"],
