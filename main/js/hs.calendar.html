@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hs.calendar - Hammerspoon 2 API</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="highlight.min.js"></script>
+</head>
+<body>
+    <!-- Top header bar -->
+    <header class="top-header">
+        <div class="header-left">
+            <a href="index.html" class="site-logo">Hammerspoon 2</a>
+            <span class="version-badge">API Docs</span>
+        </div>
+        <div class="header-center">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M11.5 7a4.499 4.499 0 11-8.998 0A4.499 4.499 0 0111.5 7zm-.82 4.74a6 6 0 111.06-1.06l3.04 3.04a.75.75 0 11-1.06 1.06L10.68 11.74z"></path>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search properties and methods…" aria-label="Search">
+            <div id="search-results" class="search-results" hidden></div>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2" class="github-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <div class="layout-body">
+        <!-- Left sidebar -->
+        <nav class="sidebar-left" aria-label="Site navigation">
+            <div class="nav-section" id="guides-section">
+                <div class="nav-section-label">GUIDES</div>
+                <div id="guides-nav"></div>
+            </div>
+            <div class="nav-section" id="modules-section">
+                <div class="nav-section-label">MODULES</div>
+                <div id="modules-nav"></div>
+            </div>
+            <div class="nav-section" id="types-section">
+                <div class="nav-section-label">TYPES</div>
+                <div id="types-nav"></div>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="content" id="main-content">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">API Reference</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current">hs.calendar</span>
+</nav>
+<div class="page-header">
+    <h1>hs.calendar</h1>
+    <span class="page-badge">Module</span>
+</div>
+
+<div class="module-description"><p>Module for accessing Calendar Events.</p>
+<p>Events are plain objects, not live ones. Timed values are UTC instants (<code>2026-07-13T01:00:00Z</code>)
+and all-day values are days (<code>2026-07-13</code>), in and out.</p>
+</div>
+
+
+<h2 class="section-heading">Object Types</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 0.75rem;">Plain JavaScript objects that this module's methods and properties take or return:</p>
+<div class="property object-type" id="HSCalendarSummary">
+    <h3><a href="#HSCalendarSummary">HSCalendarSummary</a></h3>
+    <div class="description"><p>A Calendar that Events belong to, from <code>hs.calendar.listCalendars()</code></p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">id</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The Calendar&#39;s identifier</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">title</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The Calendar&#39;s name</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">writable</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether Events can be created, changed or deleted in it</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">isDefault</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether new Events go to it when no Calendar is named</td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+<div class="property object-type" id="HSCalendarParticipant">
+    <h3><a href="#HSCalendarParticipant">HSCalendarParticipant</a></h3>
+    <div class="description"><p>An attendee or the organizer of an Event. Read-only</p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">name</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc">The participant&#39;s name</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">url</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The participant&#39;s address, usually a <code>mailto:</code> URL</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">status</span></td>
+    <td class="param-type">&quot;unknown&quot; | &quot;pending&quot; | &quot;accepted&quot; | &quot;declined&quot; | &quot;tentative&quot; | &quot;delegated&quot; | &quot;completed&quot; | &quot;inProcess&quot;</td>
+    <td class="param-desc">Whether they are attending</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">role</span></td>
+    <td class="param-type">&quot;unknown&quot; | &quot;required&quot; | &quot;optional&quot; | &quot;chair&quot; | &quot;nonParticipant&quot;</td>
+    <td class="param-desc">Their part in the Event</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">type</span></td>
+    <td class="param-type">&quot;unknown&quot; | &quot;person&quot; | &quot;room&quot; | &quot;resource&quot; | &quot;group&quot;</td>
+    <td class="param-desc">What kind of participant they are</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">currentUser</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether the participant is the owner of this Mac&#39;s Calendars</td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+<div class="property object-type" id="HSCalendarOccurrence">
+    <h3><a href="#HSCalendarOccurrence">HSCalendarOccurrence</a></h3>
+    <div class="description"><p>An Event as <code>hs.calendar.listEvents()</code> and <code>searchEvents()</code> return it. A recurring Event is returned once for each Occurrence in the window</p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">id</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The Event&#39;s identifier. Every Occurrence of a recurring Event shares it</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">title</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The Event&#39;s title</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">start</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">When it starts: a UTC instant, or a <code>YYYY-MM-DD</code> day when <code>allDay</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">end</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">When it ends, in the same form as <code>start</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">allDay</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether it is an all-day Event</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">location</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc">Where it takes place</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">notes</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc">Its notes</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">url</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc">Its URL</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">attendees</span></td>
+    <td class="param-type"><a href="hs.calendar.html#HSCalendarParticipant">HSCalendarParticipant</a>[]</td>
+    <td class="param-desc">Who is invited</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">organizer</span></td>
+    <td class="param-type"><a href="hs.calendar.html#HSCalendarParticipant">HSCalendarParticipant</a> | null</td>
+    <td class="param-desc">Who organized it</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">status</span></td>
+    <td class="param-type">&quot;none&quot; | &quot;confirmed&quot; | &quot;tentative&quot; | &quot;canceled&quot;</td>
+    <td class="param-desc">Its status</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">availability</span></td>
+    <td class="param-type">&quot;notSupported&quot; | &quot;busy&quot; | &quot;free&quot; | &quot;tentative&quot; | &quot;unavailable&quot;</td>
+    <td class="param-desc">How it shows in the owner&#39;s availability</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">recurring</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether it is an Occurrence of a recurring Event. Such an Event can only be changed or deleted with <code>occurrenceStart</code> and a span</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">occurrenceStart</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc">For an Occurrence, when it was originally scheduled to start, in the same form as <code>start</code>. This is what <code>updateEvent()</code> and <code>deleteEvent()</code> take to address it. <code>null</code> for a non-recurring Event</td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+<div class="property object-type" id="HSCalendarEventFields">
+    <h3><a href="#HSCalendarEventFields">HSCalendarEventFields</a></h3>
+    <div class="description"><p>The fields of an Event that <code>hs.calendar.createEvent()</code> and <code>updateEvent()</code> write</p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">calendar</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">A Calendar id or exact title. A new Event goes to the default Calendar when this is left out</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">title</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The Event&#39;s title. Required to create an Event</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">start</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">When it starts: an ISO 8601 datetime with a UTC offset or <code>Z</code>, or a <code>YYYY-MM-DD</code> day for an all-day Event. Required to create an Event</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">end</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">When it ends, in the same form as <code>start</code>. Required to create an Event</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">allDay</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether it is an all-day Event. Defaults to <code>false</code> for a new Event</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">location</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc">Where it takes place. <code>null</code> clears it in <code>updateEvent()</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">notes</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc">Its notes. <code>null</code> clears them in <code>updateEvent()</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">url</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc">An absolute URL. <code>null</code> clears it in <code>updateEvent()</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">alarms</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number[]</td>
+    <td class="param-desc">When to alert, each as a number of minutes before the Event starts</td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+<div class="property object-type" id="HSCalendarEventResult">
+    <h3><a href="#HSCalendarEventResult">HSCalendarEventResult</a></h3>
+    <div class="description"><p>An Event as <code>hs.calendar.createEvent()</code> and <code>updateEvent()</code> return it, after it was saved</p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">id</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The Event&#39;s identifier</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">title</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The Event&#39;s title</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">start</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">When it starts: a UTC instant, or a <code>YYYY-MM-DD</code> day when <code>allDay</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">end</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">When it ends, in the same form as <code>start</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">allDay</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether it is an all-day Event</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">location</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc">Where it takes place</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">notes</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc">Its notes</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">url</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc">Its URL</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">alarms</span></td>
+    <td class="param-type">number[]</td>
+    <td class="param-desc">Its alerts, each as a number of minutes before the Event starts</td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+
+
+<h2 class="section-heading">Properties</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 1.5rem;">This module has no properties.</p>
+
+<h2 class="section-heading">Methods</h2>
+    <div class="method" id="authorizationStatus">
+        <h3><a href="#authorizationStatus">hs.calendar.authorizationStatus() -> &quot;fullAccess&quot; | &quot;writeOnly&quot; | &quot;denied&quot; | &quot;restricted&quot; | &quot;notDetermined&quot;</a></h3>
+
+        <div class="description"><p>Return the app&#39;s current Calendar authorization status.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.calendar.authorizationStatus() -> &quot;fullAccess&quot; | &quot;writeOnly&quot; | &quot;denied&quot; | &quot;restricted&quot; | &quot;notDetermined&quot;</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">&quot;fullAccess&quot; | &quot;writeOnly&quot; | &quot;denied&quot; | &quot;restricted&quot; | &quot;notDetermined&quot;</div>
+        <div class="return-desc">The status</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const status = hs.calendar.authorizationStatus()
+console.log(status)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.calendar/HSCalendarModule.swift#L73" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.calendar/HSCalendarModule.swift:73</a>
+        </div>
+    </div>
+    <div class="method" id="listCalendars">
+        <h3><a href="#listCalendars">hs.calendar.listCalendars() -> HSCalendarSummary[]</a></h3>
+
+        <div class="description"><p>List the Calendars available for Events.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.calendar.listCalendars() -> HSCalendarSummary[]</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="hs.calendar.html#HSCalendarSummary">HSCalendarSummary</a>[]</div>
+        <div class="return-desc">Calendar summaries containing <code>id</code>, <code>title</code>, <code>writable</code>, and <code>isDefault</code></div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">for (const calendar of hs.calendar.listCalendars()) {
+  console.log(calendar.title, calendar.id)
+}</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.calendar/HSCalendarModule.swift#L83" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.calendar/HSCalendarModule.swift:83</a>
+        </div>
+    </div>
+    <div class="method" id="listEvents">
+        <h3><a href="#listEvents">hs.calendar.listEvents(calendar, start, end) -> HSCalendarOccurrence[]</a></h3>
+
+        <div class="description"><p>List Events from one Calendar that overlap a time window. The window may span at most four years.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.calendar.listEvents(calendar, start, end) -> HSCalendarOccurrence[]</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">calendar</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">Calendar id or exact title</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">start</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">Window start as a valid ISO 8601 datetime with an explicit offset from <code>-14:00</code> through <code>+14:00</code>, or <code>Z</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">end</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">Window end as a valid ISO 8601 datetime with an explicit offset from <code>-14:00</code> through <code>+14:00</code>, or <code>Z</code></td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="hs.calendar.html#HSCalendarOccurrence">HSCalendarOccurrence</a>[]</div>
+        <div class="return-desc">Event objects containing <code>id</code>, <code>title</code>, <code>start</code>, <code>end</code>, <code>allDay</code>, <code>location</code>, <code>notes</code>, <code>url</code>, <code>attendees</code>, <code>organizer</code>, <code>status</code>, <code>availability</code>, <code>recurring</code>, and <code>occurrenceStart</code>. Timed values use UTC <code>Z</code>; all-day values are <code>YYYY-MM-DD</code>. Each attendee and organizer contains <code>name</code>, <code>url</code>, <code>status</code>, <code>role</code>, <code>type</code>, and <code>currentUser</code>. Non-recurring Events have a <code>null</code> <code>occurrenceStart</code>.</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const events = hs.calendar.listEvents(
+  &#39;Work&#39;,
+  &#39;2026-07-12T00:00:00Z&#39;,
+  &#39;2026-07-13T00:00:00Z&#39;
+)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.calendar/HSCalendarModule.swift#L100" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.calendar/HSCalendarModule.swift:100</a>
+        </div>
+    </div>
+    <div class="method" id="searchEvents">
+        <h3><a href="#searchEvents">hs.calendar.searchEvents(query, start, end) -> HSCalendarOccurrence[]</a></h3>
+
+        <div class="description"><p>Search Event titles across all Calendars in a time window. The window may span at most four years.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.calendar.searchEvents(query, start, end) -> HSCalendarOccurrence[]</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">query</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">Case-insensitive text to find in Event titles</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">start</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">Window start as a valid ISO 8601 datetime with an explicit offset from <code>-14:00</code> through <code>+14:00</code>, or <code>Z</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">end</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">Window end as a valid ISO 8601 datetime with an explicit offset from <code>-14:00</code> through <code>+14:00</code>, or <code>Z</code></td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="hs.calendar.html#HSCalendarOccurrence">HSCalendarOccurrence</a>[]</div>
+        <div class="return-desc">Matching Event objects in the same occurrence-aware shape as <code>listEvents</code></div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const events = hs.calendar.searchEvents(
+  &#39;planning&#39;,
+  &#39;2026-07-12T00:00:00Z&#39;,
+  &#39;2026-07-19T00:00:00Z&#39;
+)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.calendar/HSCalendarModule.swift#L117" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.calendar/HSCalendarModule.swift:117</a>
+        </div>
+    </div>
+    <div class="method" id="createEvent">
+        <h3><a href="#createEvent">hs.calendar.createEvent(options) -> HSCalendarEventResult</a></h3>
+
+        <div class="description"><p>Create a single Event.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.calendar.createEvent(options) -> HSCalendarEventResult</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">options</span></td>
+    <td class="param-type"><a href="hs.calendar.html#HSCalendarEventFields">HSCalendarEventFields</a></td>
+    <td class="param-desc">Event fields: <code>title</code>, <code>start</code>, <code>end</code>, optional <code>calendar</code>, <code>allDay</code>, <code>location</code>, <code>notes</code>, <code>url</code>, and <code>alarms</code>. Timed <code>start</code>/<code>end</code> values require an explicit UTC offset or <code>Z</code>; all-day values must be <code>YYYY-MM-DD</code>. <code>calendar</code> resolves by id first, then exact title, and defaults to the Calendar for new Events when omitted. <code>alarms</code> contains non-negative minutes-before values. Recurring Event creation is unsupported.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="hs.calendar.html#HSCalendarEventResult">HSCalendarEventResult</a></div>
+        <div class="return-desc">The created Event as a plain object; invalid input, unavailable targets, and save failures throw a JavaScript <code>Error</code></div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const event = hs.calendar.createEvent({
+  title: &#39;Project check-in&#39;,
+  start: &#39;2026-07-13T01:00:00Z&#39;,
+  end: &#39;2026-07-13T01:30:00Z&#39;,
+  alarms: [10]
+})
+console.log(event.id)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.calendar/HSCalendarModule.swift#L135" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.calendar/HSCalendarModule.swift:135</a>
+        </div>
+    </div>
+    <div class="method" id="updateEvent">
+        <h3><a href="#updateEvent">hs.calendar.updateEvent(id, fields, occurrenceStart, span) -> HSCalendarEventResult</a></h3>
+
+        <div class="description"><p>Update writable fields on an Event.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.calendar.updateEvent(id, fields, occurrenceStart, span) -> HSCalendarEventResult</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">id</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">Event identifier returned by <code>createEvent</code>, <code>listEvents</code>, or <code>searchEvents</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">fields</span></td>
+    <td class="param-type"><a href="hs.calendar.html#HSCalendarEventFields">HSCalendarEventFields</a></td>
+    <td class="param-desc">One or more of <code>calendar</code>, <code>title</code>, <code>start</code>, <code>end</code>, <code>allDay</code>, <code>location</code>, <code>notes</code>, <code>url</code>, and <code>alarms</code>. Timed <code>start</code>/<code>end</code> values require an explicit UTC offset or <code>Z</code>; all-day values must be <code>YYYY-MM-DD</code>. Changing <code>allDay</code> requires both <code>start</code> and <code>end</code>. Pass <code>null</code> to clear <code>location</code>, <code>notes</code>, or <code>url</code>. <code>calendar</code> resolves by id first, then exact title.</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">occurrenceStart</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc">The recurring Occurrence start exactly as a read returned it: an ISO 8601 instant for a timed Occurrence, or a <code>YYYY-MM-DD</code> day for an all-day one. Required with <code>span</code> for a recurring Event and refused for a non-recurring Event. A previously moved Occurrence remains addressable when its current interval overlaps the four-year search window centered on this original start (two years on either side).</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">span</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">&quot;this&quot; | &quot;future&quot; | null</td>
+    <td class="param-desc"><code>this</code> for one Occurrence or <code>future</code> for it and all future Events. Required with <code>occurrenceStart</code> for a recurring Event and refused for a non-recurring Event.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="hs.calendar.html#HSCalendarEventResult">HSCalendarEventResult</a></div>
+        <div class="return-desc">The updated Event as a plain object; invalid arguments, unavailable targets, and save failures throw a JavaScript <code>Error</code></div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const event = hs.calendar.updateEvent(&#39;EVENT_ID&#39;, {
+  start: &#39;2026-07-13T02:00:00Z&#39;,
+  end: &#39;2026-07-13T02:30:00Z&#39;
+})</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.calendar/HSCalendarModule.swift#L155" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.calendar/HSCalendarModule.swift:155</a>
+        </div>
+    </div>
+    <div class="method" id="deleteEvent">
+        <h3><a href="#deleteEvent">hs.calendar.deleteEvent(id, occurrenceStart, span) -> boolean</a></h3>
+
+        <div class="description"><p>Delete an Event.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.calendar.deleteEvent(id, occurrenceStart, span) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">id</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">Event identifier returned by <code>createEvent</code>, <code>listEvents</code>, or <code>searchEvents</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">occurrenceStart</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc">The recurring Occurrence start exactly as a read returned it: an ISO 8601 instant for a timed Occurrence, or a <code>YYYY-MM-DD</code> day for an all-day one. Required with <code>span</code> for a recurring Event and refused for a non-recurring Event. A previously moved Occurrence remains addressable when its current interval overlaps the four-year search window centered on this original start (two years on either side).</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">span</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">&quot;this&quot; | &quot;future&quot; | null</td>
+    <td class="param-desc"><code>this</code> for one Occurrence or <code>future</code> for it and all future Events. Required with <code>occurrenceStart</code> for a recurring Event and refused for a non-recurring Event. Use <code>future</code> at the first Occurrence to delete the whole series.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc"><code>true</code> after the Event is removed; invalid arguments, unavailable targets, and removal failures throw a JavaScript <code>Error</code></div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.calendar.deleteEvent(&#39;EVENT_ID&#39;)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.calendar/HSCalendarModule.swift#L167" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.calendar/HSCalendarModule.swift:167</a>
+        </div>
+    </div>
+        </main>
+
+        <!-- Right TOC sidebar -->
+        <aside class="toc-sidebar" aria-label="On this page">
+            <div class="toc-label">ON THIS PAGE</div>
+            <nav id="toc-nav"></nav>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNavigation('hs.calendar');
+            generateTOC();
+            addCopyButtons();
+            initSearch();
+            initTOCObserver();
+            initNavTracking();
+        });
+    </script>
+</body>
+</html>

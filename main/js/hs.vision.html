@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hs.vision - Hammerspoon 2 API</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="highlight.min.js"></script>
+</head>
+<body>
+    <!-- Top header bar -->
+    <header class="top-header">
+        <div class="header-left">
+            <a href="index.html" class="site-logo">Hammerspoon 2</a>
+            <span class="version-badge">API Docs</span>
+        </div>
+        <div class="header-center">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M11.5 7a4.499 4.499 0 11-8.998 0A4.499 4.499 0 0111.5 7zm-.82 4.74a6 6 0 111.06-1.06l3.04 3.04a.75.75 0 11-1.06 1.06L10.68 11.74z"></path>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search properties and methods…" aria-label="Search">
+            <div id="search-results" class="search-results" hidden></div>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2" class="github-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <div class="layout-body">
+        <!-- Left sidebar -->
+        <nav class="sidebar-left" aria-label="Site navigation">
+            <div class="nav-section" id="guides-section">
+                <div class="nav-section-label">GUIDES</div>
+                <div id="guides-nav"></div>
+            </div>
+            <div class="nav-section" id="modules-section">
+                <div class="nav-section-label">MODULES</div>
+                <div id="modules-nav"></div>
+            </div>
+            <div class="nav-section" id="types-section">
+                <div class="nav-section-label">TYPES</div>
+                <div id="types-nav"></div>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="content" id="main-content">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">API Reference</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current">hs.vision</span>
+</nav>
+<div class="page-header">
+    <h1>hs.vision</h1>
+    <span class="page-badge">Module</span>
+</div>
+
+<div class="module-description"><p>Recognize the text in an image, with where each line is and how it is rotated.</p>
+</div>
+
+
+<h2 class="section-heading">Object Types</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 0.75rem;">Plain JavaScript objects that this module's methods and properties take or return:</p>
+<div class="property object-type" id="HSVisionPoint">
+    <h3><a href="#HSVisionPoint">HSVisionPoint</a></h3>
+    <div class="description"><p>A point in an image, in percent of its size from the top-left corner</p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">x</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Percent of the image&#39;s width, from the left</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">y</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Percent of the image&#39;s height, from the top</td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+<div class="property object-type" id="HSVisionQuad">
+    <h3><a href="#HSVisionQuad">HSVisionQuad</a></h3>
+    <div class="description"><p>The four corners of a line of text, which form a rotated rectangle when the text is rotated. <code>tl</code> to <code>tr</code> runs along the reading direction</p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">tl</span></td>
+    <td class="param-type"><a href="hs.vision.html#HSVisionPoint">HSVisionPoint</a></td>
+    <td class="param-desc">Where the line starts, at the top of its letters</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">tr</span></td>
+    <td class="param-type"><a href="hs.vision.html#HSVisionPoint">HSVisionPoint</a></td>
+    <td class="param-desc">Where the line ends, at the top of its letters</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">br</span></td>
+    <td class="param-type"><a href="hs.vision.html#HSVisionPoint">HSVisionPoint</a></td>
+    <td class="param-desc">Where the line ends, at the bottom of its letters</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">bl</span></td>
+    <td class="param-type"><a href="hs.vision.html#HSVisionPoint">HSVisionPoint</a></td>
+    <td class="param-desc">Where the line starts, at the bottom of its letters</td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+<div class="property object-type" id="HSVisionLine">
+    <h3><a href="#HSVisionLine">HSVisionLine</a></h3>
+    <div class="description"><p>One recognized line of text</p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">text</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The text</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">confidence</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">How sure the recognizer is, from <code>0</code> to <code>1</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">x</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The left edge of the line&#39;s axis-aligned bounding box, in percent of the image&#39;s width</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">y</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The top edge of that box, in percent of the image&#39;s height</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">w</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The width of that box, in percent of the image&#39;s width</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">h</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The height of that box, in percent of the image&#39;s height</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">angle</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The text&#39;s rotation in degrees, clockwise. <code>0</code> is horizontal, <code>90</code> reads top to bottom</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">quad</span></td>
+    <td class="param-type"><a href="hs.vision.html#HSVisionQuad">HSVisionQuad</a></td>
+    <td class="param-desc">The line&#39;s true corners</td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+<div class="property object-type" id="HSVisionText">
+    <h3><a href="#HSVisionText">HSVisionText</a></h3>
+    <div class="description"><p>The text recognized in an image</p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">text</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">Every recognized line, joined with newlines</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">width</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The image&#39;s width in pixels, or <code>0</code> if it could not be read</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">height</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The image&#39;s height in pixels, or <code>0</code> if it could not be read</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">lines</span></td>
+    <td class="param-type"><a href="hs.vision.html#HSVisionLine">HSVisionLine</a>[]</td>
+    <td class="param-desc">The recognized lines</td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+<div class="property object-type" id="HSVisionTextOptions">
+    <h3><a href="#HSVisionTextOptions">HSVisionTextOptions</a></h3>
+    <div class="description"><p>Settings for <code>hs.vision.recognizeText()</code></p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">level</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">&quot;accurate&quot; | &quot;fast&quot;</td>
+    <td class="param-desc">How thorough to be. Defaults to <code>&quot;accurate&quot;</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">languages</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string[]</td>
+    <td class="param-desc">Language identifiers to look for, e.g. <code>[&quot;en-US&quot;, &quot;zh-Hans&quot;]</code>. When left out, the language is detected</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">autoDetectLanguage</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Detect the language. Defaults to <code>true</code>, or to <code>false</code> when <code>languages</code> is given</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">correction</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Correct the result with a language model. Defaults to <code>true</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">minConfidence</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Drop lines the recognizer is less sure of than this, from <code>0</code> to <code>1</code>. Defaults to <code>0</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">minTextHeight</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The smallest text to recognize, as a fraction of the image&#39;s height from <code>0</code> to <code>1</code>. Defaults to <code>0</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">customWords</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string[]</td>
+    <td class="param-desc">Words to recognize that are not in the dictionary, such as product names</td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+
+
+<h2 class="section-heading">Properties</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 1.5rem;">This module has no properties.</p>
+
+<h2 class="section-heading">Methods</h2>
+    <div class="method" id="recognizeText">
+        <h3><a href="#recognizeText">hs.vision.recognizeText(image, options) -> Promise&lt;HSVisionText&gt;</a></h3>
+
+        <div class="description"><p>Recognize text in an image (OCR), returning each detected line of text with its
+position inside the image.</p>
+<p>The position of each line is reported as percentages of the image&#39;s size with a
+top-left origin — i.e. <code>x</code>/<code>y</code>/<code>w</code>/<code>h</code> can be used directly as CSS
+<code>left</code>/<code>top</code>/<code>width</code>/<code>height</code> percentage values for a Live Text-style overlay.</p>
+<p>Rotated or vertical text (e.g. a photo taken sideways) keeps its true geometry:
+<code>x</code>/<code>y</code>/<code>w</code>/<code>h</code> is only the axis-aligned bounding box, while <code>quad</code> carries the
+rotated corner points (<code>tl</code>/<code>tr</code>/<code>br</code>/<code>bl</code>, each <code>{x, y}</code> in the same percent space,
+with <code>tl→tr</code> running along the reading direction) and <code>angle</code> is the text&#39;s rotation
+in degrees (clockwise, <code>0</code> = horizontal, <code>90</code> = reading top-to-bottom).</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.vision.recognizeText(image, options) -> Promise&lt;HSVisionText&gt;</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">image</span></td>
+    <td class="param-type">string | <a href="HSImage.html">HSImage</a></td>
+    <td class="param-desc">The image to analyse: either a file path string (<code>~</code> is expanded) or an <code>HSImage</code> object</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">options</span> <span class="param-optional">optional</span></td>
+    <td class="param-type"><a href="hs.vision.html#HSVisionTextOptions">HSVisionTextOptions</a> | null</td>
+    <td class="param-desc">Optional settings: <code>level</code>, <code>languages</code>, <code>autoDetectLanguage</code>, <code>correction</code>, <code>minConfidence</code>, <code>minTextHeight</code> and <code>customWords</code></td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Promise&lt;<a href="hs.vision.html#HSVisionText">HSVisionText</a>&gt;</div>
+        <div class="return-desc">A Promise resolving to <code>{ text, width, height, lines }</code> where <code>text</code> is every recognized line joined with newlines, <code>width</code>/<code>height</code> are the image&#39;s pixel dimensions, and <code>lines</code> is an array of <code>{ text, confidence, x, y, w, h, angle, quad }</code> with coordinates in percent of the image size (top-left origin). It rejects when the file is missing, the image cannot be read, or recognition fails</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const result = await hs.vision.recognizeText(&#39;~/Desktop/screenshot.png&#39;)
+console.log(`Found ${result.lines.length} lines of text`)
+for (const line of result.lines) {
+    console.log(`${line.text} @ ${line.x}%,${line.y}% rotated ${line.angle}°`)
+}</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.vision/HSVisionModule.swift#L78" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.vision/HSVisionModule.swift:78</a>
+        </div>
+    </div>
+        </main>
+
+        <!-- Right TOC sidebar -->
+        <aside class="toc-sidebar" aria-label="On this page">
+            <div class="toc-label">ON THIS PAGE</div>
+            <nav id="toc-nav"></nav>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNavigation('hs.vision');
+            generateTOC();
+            addCopyButtons();
+            initSearch();
+            initTOCObserver();
+            initNavTracking();
+        });
+    </script>
+</body>
+</html>

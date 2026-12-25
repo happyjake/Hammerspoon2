@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hs.inputtap - Hammerspoon 2 API</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="highlight.min.js"></script>
+</head>
+<body>
+    <!-- Top header bar -->
+    <header class="top-header">
+        <div class="header-left">
+            <a href="index.html" class="site-logo">Hammerspoon 2</a>
+            <span class="version-badge">API Docs</span>
+        </div>
+        <div class="header-center">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M11.5 7a4.499 4.499 0 11-8.998 0A4.499 4.499 0 0111.5 7zm-.82 4.74a6 6 0 111.06-1.06l3.04 3.04a.75.75 0 11-1.06 1.06L10.68 11.74z"></path>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search properties and methods…" aria-label="Search">
+            <div id="search-results" class="search-results" hidden></div>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2" class="github-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <div class="layout-body">
+        <!-- Left sidebar -->
+        <nav class="sidebar-left" aria-label="Site navigation">
+            <div class="nav-section" id="guides-section">
+                <div class="nav-section-label">GUIDES</div>
+                <div id="guides-nav"></div>
+            </div>
+            <div class="nav-section" id="modules-section">
+                <div class="nav-section-label">MODULES</div>
+                <div id="modules-nav"></div>
+            </div>
+            <div class="nav-section" id="types-section">
+                <div class="nav-section-label">TYPES</div>
+                <div id="types-nav"></div>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="content" id="main-content">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">API Reference</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current">hs.inputtap</span>
+</nav>
+<div class="page-header">
+    <h1>hs.inputtap</h1>
+    <span class="page-badge">Module</span>
+</div>
+
+<div class="module-description"><p>Tap keyboard and mouse events with plain-object events, and synthesise key strokes, chords,
+clicks and scrolls.</p>
+<p>This is the fork&#39;s own event tap. <code>hs.eventtap</code> covers similar ground with a different
+contract. Here a tap is made from event type names, its callback gets one plain object per
+event (built once in native code) and consumes the event by returning <code>true</code>, and <code>start()</code>
+says whether macOS let the tap be created.</p>
+<pre><code class="language-js">const tap = hs.inputtap.make([&#39;keyDown&#39;, &#39;leftMouseDown&#39;], e =&gt; {
+    if (e.type === &#39;keyDown&#39; &amp;&amp; e.keyCode === 53) return true   // swallow Escape
+    return false
+})
+if (!tap.start()) console.log(&#39;No Accessibility permission&#39;)
+</code></pre>
+<p>Synthesised events are posted in call order: <code>keyStroke</code>, <code>scrollWheel</code>, <code>leftClick</code> and an
+event&#39;s <code>post()</code> wait for any <code>chordStroke</code> still being posted.</p>
+</div>
+
+<h2 class="section-heading">Types</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 0.75rem;">This module provides the following types:</p>
+<ul class="type-list">
+    <li>
+        <a href="HSInputTap.html">HSInputTap</a>
+    </li>
+    <li>
+        <a href="HSInputTapEvent.html">HSInputTapEvent</a>
+    </li>
+</ul>
+
+
+
+<h2 class="section-heading">Properties</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 1.5rem;">This module has no properties.</p>
+
+<h2 class="section-heading">Methods</h2>
+    <div class="method" id="make">
+        <h3><a href="#make">hs.inputtap.make(eventTypes, callback) -> HSInputTap</a></h3>
+
+        <div class="description"><p>Create an event tap for the given event types. Call <code>start()</code> on the result to begin
+receiving events.</p>
+<p>Every event object has <code>type</code> (one of the names below) and <code>modifiers</code> (the names of the
+modifiers held, from <code>&#39;shift&#39;</code>, <code>&#39;ctrl&#39;</code>, <code>&#39;cmd&#39;</code>, <code>&#39;opt&#39;</code>, in that order). The other
+fields depend on the type:</p>
+<ul>
+<li><code>&#39;keyDown&#39;</code>, <code>&#39;keyUp&#39;</code>, <code>&#39;flagsChanged&#39;</code>: <code>keyCode</code>, <code>characters</code>, <code>isRepeat</code></li>
+<li><code>&#39;mouseMoved&#39;</code>, <code>&#39;leftMouseDown&#39;</code>, <code>&#39;leftMouseUp&#39;</code>, <code>&#39;rightMouseDown&#39;</code>, <code>&#39;rightMouseUp&#39;</code>, <code>&#39;otherMouseDown&#39;</code>, <code>&#39;otherMouseUp&#39;</code>, <code>&#39;leftMouseDragged&#39;</code>, <code>&#39;rightMouseDragged&#39;</code>, <code>&#39;otherMouseDragged&#39;</code>: <code>x</code> and <code>y</code> (global coordinates, origin at the top left of the primary display), <code>dx</code> and <code>dy</code> (the movement since the last event)</li>
+<li><code>&#39;scrollWheel&#39;</code>: <code>x</code>, <code>y</code>, <code>scrollDy</code> (lines, positive scrolls up)</li>
+<li><code>&#39;systemDefined&#39;</code>: <code>subtype</code>, and for the media keys (subtype 8) <code>nxKeyCode</code>, <code>down</code> and <code>isRepeat</code></li>
+<li><code>&#39;magnify&#39;</code> (a trackpad pinch): <code>magnification</code> (the change in scale for this frame, positive when zooming in) and <code>phase</code> (<code>&#39;began&#39;</code>, <code>&#39;changed&#39;</code> or <code>&#39;ended&#39;</code>)</li>
+</ul>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.inputtap.make(eventTypes, callback) -> HSInputTap</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">eventTypes</span></td>
+    <td class="param-type">string[]</td>
+    <td class="param-desc">The event type names to tap. Unknown names are ignored.</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">callback</span></td>
+    <td class="param-type">(event: {type: string, modifiers: string[], keyCode?: number, characters?: string, isRepeat?: boolean, x?: number, y?: number, dx?: number, dy?: number, scrollDy?: number, subtype?: number, nxKeyCode?: number, down?: boolean, magnification?: number, phase?: string}) =&gt; boolean | void</td>
+    <td class="param-desc">Called with an event object for each event. Return <code>true</code> to consume the event, so that nothing else receives it.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSInputTap.html">HSInputTap</a></div>
+        <div class="return-desc">The tap, not yet started</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const tap = hs.inputtap.make([&#39;keyDown&#39;], e =&gt; {
+    console.log(e.keyCode, e.modifiers)
+    return false // don&#39;t consume
+})
+tap.start()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.inputtap/HSInputTapModule.swift#L59" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.inputtap/HSInputTapModule.swift:59</a>
+        </div>
+    </div>
+    <div class="method" id="makeKeyEventWithCode">
+        <h3><a href="#makeKeyEventWithCode">hs.inputtap.makeKeyEventWithCode(keyCode, isDown, mods) -> HSInputTapEvent</a></h3>
+
+        <div class="description"><p>Construct a keyboard event from a numeric macOS virtual key code.</p>
+<p>Modifiers given here replace the modifier state on the event. Omit them or pass <code>null</code>
+to keep the current state, or pass an empty array to clear it. Invalid arguments throw.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.inputtap.makeKeyEventWithCode(keyCode, isDown, mods) -> HSInputTapEvent</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">keyCode</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">A macOS virtual key code, such as 105 for F13</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">isDown</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"><code>true</code> for key down, <code>false</code> for key up</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">mods</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string[] | null</td>
+    <td class="param-desc">Modifier names, from <code>&#39;cmd&#39;</code>, <code>&#39;ctrl&#39;</code>, <code>&#39;alt&#39;</code> or <code>&#39;option&#39;</code>, <code>&#39;shift&#39;</code>, <code>&#39;fn&#39;</code></td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSInputTapEvent.html">HSInputTapEvent</a></div>
+        <div class="return-desc">The keyboard event, or <code>null</code> if it could not be created</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const down = hs.inputtap.makeKeyEventWithCode(105, true, [])
+const up = hs.inputtap.makeKeyEventWithCode(105, false, [])
+if (down &amp;&amp; up) {
+    down.post()
+    up.post()
+}</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.inputtap/HSInputTapModule.swift#L78" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.inputtap/HSInputTapModule.swift:78</a>
+        </div>
+    </div>
+    <div class="method" id="keyStroke">
+        <h3><a href="#keyStroke">hs.inputtap.keyStroke(mods, key, delay) -> None</a></h3>
+
+        <div class="description"><p>Synthesise a key stroke: press the key with the modifiers set as flags on it, hold, then
+release.</p>
+<p>Key names are positions on a US keyboard, whatever layout is active. This blocks until
+the key is released. To press the modifier keys themselves, as a keyboard does, use
+<code>chordStroke</code>.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.inputtap.keyStroke(mods, key, delay) -> None</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">mods</span></td>
+    <td class="param-type">string[]</td>
+    <td class="param-desc">Modifier names, from <code>&#39;cmd&#39;</code>/<code>&#39;command&#39;</code>, <code>&#39;ctrl&#39;</code>/<code>&#39;control&#39;</code>, <code>&#39;alt&#39;</code>/<code>&#39;opt&#39;</code>/<code>&#39;option&#39;</code>, <code>&#39;shift&#39;</code>, <code>&#39;fn&#39;</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">key</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">A key name, such as <code>&#39;v&#39;</code>, <code>&#39;return&#39;</code>, <code>&#39;escape&#39;</code>, <code>&#39;delete&#39;</code>, <code>&#39;left&#39;</code> or <code>&#39;f13&#39;</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">delay</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Microseconds to hold the key between key down and key up. Defaults to 200000 (200 ms), and is capped at 5 seconds. A key released too soon is often dropped by the application it is sent to.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.inputtap.keyStroke([&#39;cmd&#39;], &#39;v&#39;)          // 200 ms hold
+hs.inputtap.keyStroke([&#39;cmd&#39;], &#39;v&#39;, 10000)   // 10 ms hold</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.inputtap/HSInputTapModule.swift#L94" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.inputtap/HSInputTapModule.swift:94</a>
+        </div>
+    </div>
+    <div class="method" id="chordStroke">
+        <h3><a href="#chordStroke">hs.inputtap.chordStroke(mods, key, delay) -> None</a></h3>
+
+        <div class="description"><p>Synthesise a chord the way a keyboard produces one: press each modifier&#39;s left key (a
+<code>flagsChanged</code> event carrying the left-side device bits), press and release the key,
+then release the modifiers in reverse order.</p>
+<p>Use this instead of <code>keyStroke</code> for input methods and shortcut recorders that watch
+<code>flagsChanged</code> or the left/right modifier bits. The events are posted in order on a
+background queue, about 5 ms apart, and this returns at once. A chord still being posted
+when the config reloads or the app quits is cut short, and every key it holds is released.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.inputtap.chordStroke(mods, key, delay) -> None</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">mods</span></td>
+    <td class="param-type">string[]</td>
+    <td class="param-desc">Modifier names, from <code>&#39;ctrl&#39;</code>/<code>&#39;control&#39;</code>, <code>&#39;shift&#39;</code>, <code>&#39;alt&#39;</code>/<code>&#39;opt&#39;</code>/<code>&#39;option&#39;</code>, <code>&#39;cmd&#39;</code>/<code>&#39;command&#39;</code>, <code>&#39;fn&#39;</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">key</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">A key name, as for <code>keyStroke</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">delay</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Microseconds to hold the key between key down and key up. Defaults to 200000 (200 ms), and is capped at 5 seconds.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.inputtap.chordStroke([&#39;alt&#39;, &#39;cmd&#39;], &#39;9&#39;)          // 200 ms hold
+hs.inputtap.chordStroke([&#39;alt&#39;, &#39;cmd&#39;], &#39;9&#39;, 10000)   // 10 ms hold</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.inputtap/HSInputTapModule.swift#L112" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.inputtap/HSInputTapModule.swift:112</a>
+        </div>
+    </div>
+    <div class="method" id="scrollWheel">
+        <h3><a href="#scrollWheel">hs.inputtap.scrollWheel(dx, dy, unit) -> None</a></h3>
+
+        <div class="description"><p>Synthesise a scroll-wheel event at the mouse pointer.</p>
+<p>The window server sends a scroll to the window under the pointer, whichever window has
+keyboard focus.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.inputtap.scrollWheel(dx, dy, unit) -> None</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">dx</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Horizontal amount (positive scrolls left)</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">dy</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Vertical amount (positive scrolls up)</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">unit</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc"><code>&#39;pixel&#39;</code> (the default) or <code>&#39;line&#39;</code></td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.inputtap.scrollWheel(0, -450, &#39;pixel&#39;)  // scroll down 450 pixels under the pointer
+hs.inputtap.scrollWheel(0, 3, &#39;line&#39;)      // scroll up 3 lines</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.inputtap/HSInputTapModule.swift#L126" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.inputtap/HSInputTapModule.swift:126</a>
+        </div>
+    </div>
+    <div class="method" id="leftClick">
+        <h3><a href="#leftClick">hs.inputtap.leftClick(point) -> None</a></h3>
+
+        <div class="description"><p>Synthesise a left mouse click (press, hold 200 ms, release) at a point in global
+coordinates: the origin is the top left of the primary display, as for
+<code>hs.mouse.absolutePosition()</code> and window frames. The pointer does not move.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.inputtap.leftClick(point) -> None</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">point</span></td>
+    <td class="param-type">object</td>
+    <td class="param-desc">The point to click at. A point without finite <code>x</code> and <code>y</code> is ignored.</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">x</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">y</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.inputtap.leftClick({ x: 800, y: 450 })</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.inputtap/HSInputTapModule.swift#L136" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.inputtap/HSInputTapModule.swift:136</a>
+        </div>
+    </div>
+        </main>
+
+        <!-- Right TOC sidebar -->
+        <aside class="toc-sidebar" aria-label="On this page">
+            <div class="toc-label">ON THIS PAGE</div>
+            <nav id="toc-nav"></nav>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNavigation('hs.inputtap');
+            generateTOC();
+            addCopyButtons();
+            initSearch();
+            initTOCObserver();
+            initNavTracking();
+        });
+    </script>
+</body>
+</html>

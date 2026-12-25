@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSWebview - Hammerspoon 2 API</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="highlight.min.js"></script>
+</head>
+<body>
+    <!-- Top header bar -->
+    <header class="top-header">
+        <div class="header-left">
+            <a href="index.html" class="site-logo">Hammerspoon 2</a>
+            <span class="version-badge">API Docs</span>
+        </div>
+        <div class="header-center">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M11.5 7a4.499 4.499 0 11-8.998 0A4.499 4.499 0 0111.5 7zm-.82 4.74a6 6 0 111.06-1.06l3.04 3.04a.75.75 0 11-1.06 1.06L10.68 11.74z"></path>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search properties and methods…" aria-label="Search">
+            <div id="search-results" class="search-results" hidden></div>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2" class="github-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <div class="layout-body">
+        <!-- Left sidebar -->
+        <nav class="sidebar-left" aria-label="Site navigation">
+            <div class="nav-section" id="guides-section">
+                <div class="nav-section-label">GUIDES</div>
+                <div id="guides-nav"></div>
+            </div>
+            <div class="nav-section" id="modules-section">
+                <div class="nav-section-label">MODULES</div>
+                <div id="modules-nav"></div>
+            </div>
+            <div class="nav-section" id="types-section">
+                <div class="nav-section-label">TYPES</div>
+                <div id="types-nav"></div>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="content" id="main-content">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">API Reference</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current">HSWebview</span>
+</nav>
+<div class="page-header">
+    <h1>HSWebview</h1>
+    <span class="page-badge">Type</span>
+</div>
+
+<div class="module-description"><p>A web page hosted in a window of its own, created with <code>hs.webview.create()</code>.</p>
+<p>Configure it with a chain of calls (each returns the web view), then <code>show()</code> it. Once its
+window has been built, by <code>show()</code> or <code>prewarm()</code>, the web view stays alive with its handlers
+until <code>close()</code>, whether or not you keep a reference to it.</p>
+</div>
+
+<h2 class="section-heading">Properties</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 1.5rem;">This type has no properties.</p>
+
+<h2 class="section-heading">Methods</h2>
+    <div class="method" id="url">
+        <h3>
+<a href="#url">url(urlString) -> HSWebview</a>
+        </h3>
+
+        <div class="description"><p>Load a URL. Accepts <code>https://</code>, <code>http://</code> and <code>file://</code> URLs. A page loaded from a
+<code>file://</code> URL before the window is built may read other files under your home directory.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">url(urlString) -> HSWebview</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">urlString</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The URL to load. In a <code>file://</code> URL the path must be absolute; a leading <code>~</code> is expanded.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWebview.html">HSWebview</a></div>
+        <div class="return-desc">The web view, for chaining</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.webview.create({x: 0, y: 0, w: 600, h: 400}).url(&#39;https://example.com&#39;).show()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L35" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:35</a>
+        </div>
+    </div>
+    <div class="method" id="html">
+        <h3>
+<a href="#html">html(html, baseURL) -> HSWebview</a>
+        </h3>
+
+        <div class="description"><p>Load HTML source directly.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">html(html, baseURL) -> HSWebview</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">html</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The HTML source</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">baseURL</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc">A URL to resolve relative references against. Leave it out, or pass null, for <code>about:blank</code>.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWebview.html">HSWebview</a></div>
+        <div class="return-desc">The web view, for chaining</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">wv.html(&#39;&lt;h1&gt;hi&lt;/h1&gt;&#39;).show()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L45" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:45</a>
+        </div>
+    </div>
+    <div class="method" id="windowStyle">
+        <h3>
+<a href="#windowStyle">windowStyle(opts) -> HSWebview</a>
+        </h3>
+
+        <div class="description"><p>Configure the window&#39;s chrome. Call it before the window is built.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">windowStyle(opts) -> HSWebview</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">opts</span></td>
+    <td class="param-type">object</td>
+    <td class="param-desc">Which parts to change; a key left out keeps its value. The window is untitled (borderless) unless <code>titled</code> is true, and <code>closable</code> and <code>resizable</code> only apply to a titled window. <code>transparent: true</code> makes the window clear, so the page&#39;s own background is all that shows.</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">titled</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">closable</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">resizable</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">transparent</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"></td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWebview.html">HSWebview</a></div>
+        <div class="return-desc">The web view, for chaining</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">wv.windowStyle({ titled: false, closable: false, transparent: true })</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L56" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:56</a>
+        </div>
+    </div>
+    <div class="method" id="level">
+        <h3>
+<a href="#level">level(name) -> HSWebview</a>
+        </h3>
+
+        <div class="description"><p>Set the window level by name. Call it before the window is built.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">level(name) -> HSWebview</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">name</span></td>
+    <td class="param-type">&quot;floating&quot; | &quot;status&quot; | &quot;screensaver&quot;</td>
+    <td class="param-desc">The level. Any other name is logged and treated as <code>&quot;floating&quot;</code>, which is also the default.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWebview.html">HSWebview</a></div>
+        <div class="return-desc">The web view, for chaining</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">wv.level(&#39;status&#39;)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L65" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:65</a>
+        </div>
+    </div>
+    <div class="method" id="canBecomeKey">
+        <h3>
+<a href="#canBecomeKey">canBecomeKey(value) -> HSWebview</a>
+        </h3>
+
+        <div class="description"><p>Set whether the window can become the key window, and so take keyboard input. The default
+is true. Call it before the window is built.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">canBecomeKey(value) -> HSWebview</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">value</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether the window can become key</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWebview.html">HSWebview</a></div>
+        <div class="return-desc">The web view, for chaining</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">wv.canBecomeKey(false)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L75" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:75</a>
+        </div>
+    </div>
+    <div class="method" id="nonActivating">
+        <h3>
+<a href="#nonActivating">nonActivating(value) -> HSWebview</a>
+        </h3>
+
+        <div class="description"><p>Never activate Hammerspoon 2 when this window is shown or clicked. The page is hosted in a
+non-activating panel: it still gets clicks and drags, but the frontmost app keeps focus
+throughout, which is what a toast or notification overlay needs.</p>
+<p>Neither AppKit nor WebKit deliver pointer movement to a window that is not key, so CSS
+<code>:hover</code> and <code>mouseenter</code>/<code>mouseleave</code> are dead in such a page. Instead, while the window
+is visible, the pointer is published to the page as <code>window.__hsPointer(x, y, inside)</code>:
+CSS pixel coordinates, about 40 times a second, with one <code>inside = false</code> call as the
+pointer leaves. Define that function and hit-test (for example with
+<code>document.elementFromPoint</code>) to drive hover effects yourself.</p>
+<p>Combine with <code>canBecomeKey(true)</code> for a Spotlight-style panel that takes keyboard input
+while the previous app stays active, or with <code>canBecomeKey(false)</code> so the page never
+captures the keyboard at all. Call it before the window is built.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">nonActivating(value) -> HSWebview</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">value</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">True to host the page in a non-activating panel</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWebview.html">HSWebview</a></div>
+        <div class="return-desc">The web view, for chaining</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const toast = hs.webview.create({x: 100, y: 100, w: 400, h: 200})
+  .windowStyle({ titled: false, transparent: true })
+  .nonActivating(true)
+  .canBecomeKey(false)
+  .url(&#39;file://~/toast/index.html&#39;)
+  .show()  // appears without taking focus from the current app</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L102" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:102</a>
+        </div>
+    </div>
+    <div class="method" id="ignoresMouseEvents">
+        <h3>
+<a href="#ignoresMouseEvents">ignoresMouseEvents(value) -> HSWebview</a>
+        </h3>
+
+        <div class="description"><p>Make the window click-through: mouse events pass to whatever is beneath it. A transparent
+overlay that covers the screen needs this so it never takes the user&#39;s input.</p>
+<p>The page of a click-through window never receives pointer movement either, so, as for
+<code>nonActivating(true)</code>, the pointer is published to the page as
+<code>window.__hsPointer(x, y, inside)</code> while the window is visible. Call it before the window
+is built.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">ignoresMouseEvents(value) -> HSWebview</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">value</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">True to ignore mouse events</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWebview.html">HSWebview</a></div>
+        <div class="return-desc">The web view, for chaining</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const hud = hs.webview.create({x: 0, y: 0, w: 800, h: 600})
+  .windowStyle({ titled: false, transparent: true })
+  .ignoresMouseEvents(true)
+  .url(&#39;file:///tmp/hud.html&#39;)  // the page may define window.__hsPointer(x, y, inside)
+  .show()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L121" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:121</a>
+        </div>
+    </div>
+    <div class="method" id="canJoinAllSpaces">
+        <h3>
+<a href="#canJoinAllSpaces">canJoinAllSpaces(value) -> HSWebview</a>
+        </h3>
+
+        <div class="description"><p>Make the window appear on every Space and stay put when the Space changes. Call it before
+the window is built.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">canJoinAllSpaces(value) -> HSWebview</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">value</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">True to join all Spaces</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWebview.html">HSWebview</a></div>
+        <div class="return-desc">The web view, for chaining</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">wv.canJoinAllSpaces(true)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L131" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:131</a>
+        </div>
+    </div>
+    <div class="method" id="windowShadow">
+        <h3>
+<a href="#windowShadow">windowShadow(value) -> HSWebview</a>
+        </h3>
+
+        <div class="description"><p>Control the system window shadow. If this is never called, the window&#39;s shadow is left
+entirely to AppKit. Turn it off for a transparent overlay whose page draws its own CSS
+shadows: the system shadow is computed from the window&#39;s opaque pixels, and shows up as a
+rectangular halo around translucent content.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">windowShadow(value) -> HSWebview</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">value</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">False to turn the system window shadow off</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWebview.html">HSWebview</a></div>
+        <div class="return-desc">The web view, for chaining</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const hud = hs.webview.create({x: 0, y: 0, w: 400, h: 300})
+  .windowStyle({ titled: false, transparent: true })
+  .windowShadow(false)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L145" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:145</a>
+        </div>
+    </div>
+    <div class="method" id="windowCornerRadius">
+        <h3>
+<a href="#windowCornerRadius">windowCornerRadius(radius) -> HSWebview</a>
+        </h3>
+
+        <div class="description"><p>Round the window&#39;s corners. Call it before the window is built.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">windowCornerRadius(radius) -> HSWebview</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">radius</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The corner radius, in points</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWebview.html">HSWebview</a></div>
+        <div class="return-desc">The web view, for chaining</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">wv.windowCornerRadius(12)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L159" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:159</a>
+        </div>
+    </div>
+    <div class="method" id="backgroundColor">
+        <h3>
+<a href="#backgroundColor">backgroundColor(color) -> HSWebview</a>
+        </h3>
+
+        <div class="description"><p>Set the colour behind the page. It is what shows between the window appearing and the page
+painting its own background, so set it to the page&#39;s background colour to avoid a white
+flash on open. It also stops the web view painting an opaque background of its own.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">backgroundColor(color) -> HSWebview</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">color</span></td>
+    <td class="param-type">string | <a href="HSColor.html">HSColor</a></td>
+    <td class="param-desc">A hex string such as <code>&#39;#18181C&#39;</code> (or <code>&#39;#00000000&#39;</code> for fully transparent), or an <code>HSColor</code></td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWebview.html">HSWebview</a></div>
+        <div class="return-desc">The web view, for chaining</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.webview.create({x: 0, y: 0, w: 600, h: 400}).backgroundColor(&#39;#18181C&#39;)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L170" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:170</a>
+        </div>
+    </div>
+    <div class="method" id="keepsRenderingWhenInactive">
+        <h3>
+<a href="#keepsRenderingWhenInactive">keepsRenderingWhenInactive(value) -> HSWebview</a>
+        </h3>
+
+        <div class="description"><p>Keep the page rendering while its window is inactive or counted as not visible. By default
+WebKit suspends such a page, and a transparent click-through overlay is usually counted as
+not visible: after a few seconds, changes its scripts make stop being painted.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">keepsRenderingWhenInactive(value) -> HSWebview</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">value</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">True to keep rendering</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWebview.html">HSWebview</a></div>
+        <div class="return-desc">The web view, for chaining</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const hud = hs.webview.create({x: 0, y: 0, w: 800, h: 600})
+  .windowStyle({ transparent: true })
+  .ignoresMouseEvents(true)
+  .keepsRenderingWhenInactive(true)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L186" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:186</a>
+        </div>
+    </div>
+    <div class="method" id="developerExtras">
+        <h3>
+<a href="#developerExtras">developerExtras(enabled) -> HSWebview</a>
+        </h3>
+
+        <div class="description"><p>Allow &quot;Inspect Element&quot; in the page&#39;s context menu. Off by default. Call it before the
+window is built.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">developerExtras(enabled) -> HSWebview</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">enabled</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether to allow the Web Inspector</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWebview.html">HSWebview</a></div>
+        <div class="return-desc">The web view, for chaining</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">wv.developerExtras(true)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L196" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:196</a>
+        </div>
+    </div>
+    <div class="method" id="show">
+        <h3>
+<a href="#show">show() -> HSWebview</a>
+        </h3>
+
+        <div class="description"><p>Show the window, building it and loading the page first if that has not happened yet.
+Unless it is non-activating or cannot become key, this activates Hammerspoon 2 and makes
+the window key, on every call.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">show() -> HSWebview</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWebview.html">HSWebview</a></div>
+        <div class="return-desc">The web view, for chaining</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">wv.show()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L206" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:206</a>
+        </div>
+    </div>
+    <div class="method" id="prewarm">
+        <h3>
+<a href="#prewarm">prewarm() -> HSWebview</a>
+        </h3>
+
+        <div class="description"><p>Build the window and load the page without showing it, ready for an instant <code>show()</code>. The
+window is never ordered front and the app is never activated. Pair it with
+<code>keepsRenderingWhenInactive(true)</code> so the never-visible page paints.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">prewarm() -> HSWebview</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWebview.html">HSWebview</a></div>
+        <div class="return-desc">The web view, for chaining</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const wv = hs.webview.create(rect)
+  .keepsRenderingWhenInactive(true)
+  .url(&#39;file:///path/to/index.html&#39;)
+  .prewarm()      // built and rendered, hidden
+// later, on a hotkey:
+wv.show()         // no WebKit start-up, no first-paint gap</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L221" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:221</a>
+        </div>
+    </div>
+    <div class="method" id="hide">
+        <h3>
+<a href="#hide">hide() -> HSWebview</a>
+        </h3>
+
+        <div class="description"><p>Hide the window. The page stays loaded.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hide() -> HSWebview</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWebview.html">HSWebview</a></div>
+        <div class="return-desc">The web view, for chaining</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">wv.hide()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L229" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:229</a>
+        </div>
+    </div>
+    <div class="method" id="close">
+        <h3>
+<a href="#close">close() -> None</a>
+        </h3>
+
+        <div class="description"><p>Close the window and release the page and its message handlers. The <code>windowCallback()</code>
+function is called with <code>&#39;closing&#39;</code> first, while the window still exists.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">close() -> None</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">wv.close()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L237" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:237</a>
+        </div>
+    </div>
+    <div class="method" id="bringToFront">
+        <h3>
+<a href="#bringToFront">bringToFront() -> HSWebview</a>
+        </h3>
+
+        <div class="description"><p>Order the window in front of every other window at its level, without activating the app.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">bringToFront() -> HSWebview</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWebview.html">HSWebview</a></div>
+        <div class="return-desc">The web view, for chaining</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">wv.bringToFront()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L245" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:245</a>
+        </div>
+    </div>
+    <div class="method" id="currentFrame">
+        <h3>
+<a href="#currentFrame">currentFrame() -> object | null</a>
+        </h3>
+
+        <div class="description"><p>Get the window&#39;s current frame.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">currentFrame() -> {x: number, y: number, w: number, h: number} | null</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">object | null</div>
+        <div class="return-desc">The frame in AppKit screen coordinates (<code>y</code> is measured up from the bottom of the primary screen), or null if the window has not been built or has been closed</div>
+        <table class="params-table returns-table">
+            <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">x</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">y</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">w</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">h</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+
+            </tbody>
+        </table>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const frame = wv.currentFrame()
+if (frame) console.log(frame.w, frame.h)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L254" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:254</a>
+        </div>
+    </div>
+    <div class="method" id="setFrame">
+        <h3>
+<a href="#setFrame">setFrame(rect) -> HSWebview</a>
+        </h3>
+
+        <div class="description"><p>Move and resize the window, at once and without animation.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">setFrame(rect) -> HSWebview</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">rect</span></td>
+    <td class="param-type">object</td>
+    <td class="param-desc">The new frame in AppKit screen coordinates (<code>y</code> is measured up from the bottom of the primary screen). A key left out keeps its value.</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">x</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">y</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">w</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">h</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWebview.html">HSWebview</a></div>
+        <div class="return-desc">The web view, for chaining</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">wv.setFrame({ x: 100, y: 100, w: 640, h: 480 })</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L263" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:263</a>
+        </div>
+    </div>
+    <div class="method" id="snapshotToPNG">
+        <h3>
+<a href="#snapshotToPNG">snapshotToPNG(path, callback) -> None</a>
+        </h3>
+
+        <div class="description"><p>Render the page to a PNG file. The snapshot is taken by the web content process, so it
+shows the real page whether or not the window is on screen, and it needs no Screen
+Recording permission. It is asynchronous: pass a callback to learn when the file is written.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">snapshotToPNG(path, callback) -> None</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">path</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The absolute path to write</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">callback</span></td>
+    <td class="param-type">((ok: boolean, error: string | null) =&gt; void) | null</td>
+    <td class="param-desc">Called with <code>true</code> once the file is written, or with <code>false</code> and what went wrong. Pass null to skip it.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">wv.snapshotToPNG(&#39;/tmp/page.png&#39;, (ok, err) =&gt; console.log(&#39;snapshot: &#39; + (ok ? &#39;ok&#39; : err)))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L274" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:274</a>
+        </div>
+    </div>
+    <div class="method" id="setMessageHandler">
+        <h3>
+<a href="#setMessageHandler">setMessageHandler(name, callback) -> HSWebview</a>
+        </h3>
+
+        <div class="description"><p>Register a named handler for messages the page posts with
+<code>window.webkit.messageHandlers.&lt;name&gt;.postMessage(body)</code>.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">setMessageHandler(name, callback) -> HSWebview</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">name</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The handler&#39;s name, as the page uses it</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">callback</span></td>
+    <td class="param-type">((body: any) =&gt; void) | null</td>
+    <td class="param-desc">Called with each message&#39;s body (an object, array, string or number). Pass null to remove the handler.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWebview.html">HSWebview</a></div>
+        <div class="return-desc">The web view, for chaining</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">wv.setMessageHandler(&#39;bridge&#39;, (msg) =&gt; {
+  const reply = JSON.stringify({ ok: true })
+  wv.evaluateJavaScript(`resolveRequest(${msg.id}, ${reply})`, null)
+})</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L290" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:290</a>
+        </div>
+    </div>
+    <div class="method" id="injectUserScript">
+        <h3>
+<a href="#injectUserScript">injectUserScript(source) -> HSWebview</a>
+        </h3>
+
+        <div class="description"><p>Add a script that runs at the start of every page load in the main frame, before the page&#39;s
+own scripts. Use it to install a bridge client that is ready from the first line.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">injectUserScript(source) -> HSWebview</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">source</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The JavaScript source</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWebview.html">HSWebview</a></div>
+        <div class="return-desc">The web view, for chaining</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">wv.injectUserScript(&#39;window.__ready = true&#39;)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L300" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:300</a>
+        </div>
+    </div>
+    <div class="method" id="evaluateJavaScript">
+        <h3>
+<a href="#evaluateJavaScript">evaluateJavaScript(script, callback) -> None</a>
+        </h3>
+
+        <div class="description"><p>Evaluate JavaScript in the page. Does nothing, apart from logging a warning, before the
+window has been built.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">evaluateJavaScript(script, callback) -> None</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">script</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">A JavaScript expression or statements</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">callback</span></td>
+    <td class="param-type">((result: any, error: string | null) =&gt; void) | null</td>
+    <td class="param-desc">Called with the script&#39;s result (null if it has none that can be passed back), or with null and what went wrong. Pass null to skip it.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">wv.evaluateJavaScript(&#39;document.title&#39;, (title, err) =&gt; console.log(err ?? title))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L310" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:310</a>
+        </div>
+    </div>
+    <div class="method" id="windowCallback">
+        <h3>
+<a href="#windowCallback">windowCallback(callback) -> HSWebview</a>
+        </h3>
+
+        <div class="description"><p>Set a function to call for window lifecycle events. The only event is <code>&#39;closing&#39;</code>, sent
+when the window is about to close.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">windowCallback(callback) -> HSWebview</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">callback</span></td>
+    <td class="param-type">((event: &quot;closing&quot;) =&gt; void) | null</td>
+    <td class="param-desc">The function, or null to remove it</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWebview.html">HSWebview</a></div>
+        <div class="return-desc">The web view, for chaining</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">wv.windowCallback((event) =&gt; { if (event === &#39;closing&#39;) console.log(&#39;closed&#39;) })</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L320" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:320</a>
+        </div>
+    </div>
+    <div class="method" id="onFileDrop">
+        <h3>
+<a href="#onFileDrop">onFileDrop(callback) -> HSWebview</a>
+        </h3>
+
+        <div class="description"><p>Take files dropped on the page natively. While a function is set, a drag of files from
+Finder is handled by the window and the function is called with their paths, so you can
+read the files from disk instead of passing their bytes through the page. The page&#39;s own
+HTML5 <code>drop</code> event does not fire for files then; other drags (text, images from other
+apps) reach the page unchanged. While files are dragged over the window, the page is told
+with <code>window.__hsFileDrag(active)</code>, so it can highlight a drop target.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">onFileDrop(callback) -> HSWebview</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">callback</span></td>
+    <td class="param-type">((paths: string[]) =&gt; void) | null</td>
+    <td class="param-desc">Called with the absolute paths of the dropped files (folders are left out). Pass null to hand file drops back to the page.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWebview.html">HSWebview</a></div>
+        <div class="return-desc">The web view, for chaining</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">wv.onFileDrop((paths) =&gt; paths.forEach((path) =&gt; console.log(&#39;dropped &#39; + path)))
+// in the page: window.__hsFileDrag = (on) =&gt; dropZone.classList.toggle(&#39;over&#39;, on)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.webview/HSWebview.swift#L335" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.webview/HSWebview.swift:335</a>
+        </div>
+    </div>
+        </main>
+
+        <!-- Right TOC sidebar -->
+        <aside class="toc-sidebar" aria-label="On this page">
+            <div class="toc-label">ON THIS PAGE</div>
+            <nav id="toc-nav"></nav>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNavigation('HSWebview');
+            generateTOC();
+            addCopyButtons();
+            initSearch();
+            initTOCObserver();
+            initNavTracking();
+        });
+    </script>
+</body>
+</html>

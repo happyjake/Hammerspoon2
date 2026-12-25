@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hs.usbserial - Hammerspoon 2 API</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="highlight.min.js"></script>
+</head>
+<body>
+    <!-- Top header bar -->
+    <header class="top-header">
+        <div class="header-left">
+            <a href="index.html" class="site-logo">Hammerspoon 2</a>
+            <span class="version-badge">API Docs</span>
+        </div>
+        <div class="header-center">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M11.5 7a4.499 4.499 0 11-8.998 0A4.499 4.499 0 0111.5 7zm-.82 4.74a6 6 0 111.06-1.06l3.04 3.04a.75.75 0 11-1.06 1.06L10.68 11.74z"></path>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search properties and methods…" aria-label="Search">
+            <div id="search-results" class="search-results" hidden></div>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2" class="github-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <div class="layout-body">
+        <!-- Left sidebar -->
+        <nav class="sidebar-left" aria-label="Site navigation">
+            <div class="nav-section" id="guides-section">
+                <div class="nav-section-label">GUIDES</div>
+                <div id="guides-nav"></div>
+            </div>
+            <div class="nav-section" id="modules-section">
+                <div class="nav-section-label">MODULES</div>
+                <div id="modules-nav"></div>
+            </div>
+            <div class="nav-section" id="types-section">
+                <div class="nav-section-label">TYPES</div>
+                <div id="types-nav"></div>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="content" id="main-content">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">API Reference</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current">hs.usbserial</span>
+</nav>
+<div class="page-header">
+    <h1>hs.usbserial</h1>
+    <span class="page-badge">Module</span>
+</div>
+
+<div class="module-description"><p>Module for finding and opening the serial port of a USB-attached board (e.g. an ESP32).</p>
+<p>This is not <code>hs.serial</code>. A port opened here is ready at once: raw, 115200 baud, read line by
+line, and held exclusively, so another program&#39;s <code>open()</code> of it fails with &quot;Resource busy&quot;
+until it is closed. Opening it never touches the DTR and RTS control lines, which reset many
+development boards. Each port is listed with the USB serial number, vendor and product of the
+device behind it, which is the only way to tell two identical boards apart.</p>
+</div>
+
+<h2 class="section-heading">Types</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 0.75rem;">This module provides the following types:</p>
+<ul class="type-list">
+    <li>
+        <a href="HSUSBSerialPort.html">HSUSBSerialPort</a>
+    </li>
+</ul>
+
+
+
+<h2 class="section-heading">Properties</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 1.5rem;">This module has no properties.</p>
+
+<h2 class="section-heading">Methods</h2>
+    <div class="method" id="list">
+        <h3><a href="#list">hs.usbserial.list() -> object[]</a></h3>
+
+        <div class="description"><p>List available serial ports (devices matching <code>/dev/cu.*</code>).</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.usbserial.list() -> {path: string, name: string, serialNumber?: string, location?: string, locationId?: string, usbVendor?: string, usbProduct?: string, vendorId?: string, productId?: string}[]</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">object[]</div>
+        <div class="return-desc">An array of port objects (empty if none are present). Each object always includes <code>path</code> and <code>name</code>; USB-backed devices may also include <code>serialNumber</code>, <code>location</code>, <code>locationId</code>, <code>usbVendor</code>, <code>usbProduct</code>, <code>vendorId</code>, and <code>productId</code>.</div>
+        <table class="params-table returns-table">
+            <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">path</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">name</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">serialNumber</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">location</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">locationId</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">usbVendor</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">usbProduct</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">vendorId</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">productId</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc"></td>
+</tr>
+
+            </tbody>
+        </table>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.usbserial.list().forEach(p =&gt; console.log(p.path))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.usbserial/HSUSBSerialModule.swift#L32" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.usbserial/HSUSBSerialModule.swift:32</a>
+        </div>
+    </div>
+    <div class="method" id="open">
+        <h3><a href="#open">hs.usbserial.open(path) -> HSUSBSerialPort</a></h3>
+
+        <div class="description"><p>Open a serial port by device path.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.usbserial.open(path) -> HSUSBSerialPort</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">path</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The device path, e.g. <code>/dev/cu.usbmodem1</code>.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSUSBSerialPort.html">HSUSBSerialPort</a></div>
+        <div class="return-desc">An <code>HSUSBSerialPort</code> object, or <code>null</code> if the port could not be opened.</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const p = hs.usbserial.open(&#39;/dev/cu.usbmodem1&#39;)
+if (p) { console.log(&#39;opened&#39;, p.path) }</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.usbserial/HSUSBSerialModule.swift#L42" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.usbserial/HSUSBSerialModule.swift:42</a>
+        </div>
+    </div>
+    <div class="method" id="openFirst">
+        <h3><a href="#openFirst">hs.usbserial.openFirst(match) -> HSUSBSerialPort</a></h3>
+
+        <div class="description"><p>Open the first serial port whose name, path, USB serial number, or USB
+location contains the given string.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.usbserial.openFirst(match) -> HSUSBSerialPort</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">match</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">A substring to search for in each port.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSUSBSerialPort.html">HSUSBSerialPort</a></div>
+        <div class="return-desc">An <code>HSUSBSerialPort</code> object, or <code>null</code> if no matching port was found or could not be opened.</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const p = hs.usbserial.openFirst(&#39;usbmodem&#39;)
+if (p) { console.log(&#39;opened&#39;, p.path) }</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.usbserial/HSUSBSerialModule.swift#L53" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.usbserial/HSUSBSerialModule.swift:53</a>
+        </div>
+    </div>
+    <div class="method" id="addWatcher">
+        <h3><a href="#addWatcher">hs.usbserial.addWatcher(listener) -> None</a></h3>
+
+        <div class="description"><p>Register a listener for serial device add/remove events.</p>
+<p>The listener receives an event name string and a port object. The port object
+always includes <code>path</code> and <code>name</code>; USB-backed devices may also include
+<code>serialNumber</code>, <code>location</code>, <code>locationId</code>, <code>usbVendor</code>, <code>usbProduct</code>,
+<code>vendorId</code>, and <code>productId</code>.</p>
+<ul>
+<li><code>&quot;dev+&quot;</code> — a serial device was added</li>
+<li><code>&quot;dev-&quot;</code> — a serial device was removed</li>
+</ul>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.usbserial.addWatcher(listener) -> None</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">listener</span></td>
+    <td class="param-type">(event: &quot;dev+&quot; | &quot;dev-&quot;, port: {path: string, name: string, serialNumber?: string, location?: string, locationId?: string, usbVendor?: string, usbProduct?: string, vendorId?: string, productId?: string}) =&gt; void</td>
+    <td class="param-desc">A JavaScript function called as <code>fn(event, port)</code></td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const fn = (event, port) =&gt; console.log(event, port.path)
+hs.usbserial.addWatcher(fn)
+// later:
+hs.usbserial.removeWatcher(fn)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.usbserial/HSUSBSerialModule.swift#L72" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.usbserial/HSUSBSerialModule.swift:72</a>
+        </div>
+    </div>
+    <div class="method" id="removeWatcher">
+        <h3><a href="#removeWatcher">hs.usbserial.removeWatcher(listener) -> None</a></h3>
+
+        <div class="description"><p>Remove a previously registered serial device listener.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.usbserial.removeWatcher(listener) -> None</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">listener</span></td>
+    <td class="param-type">(event: &quot;dev+&quot; | &quot;dev-&quot;, port: {path: string, name: string}) =&gt; void</td>
+    <td class="param-desc">The JavaScript function that was passed to <code>addWatcher()</code></td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const fn = (event, port) =&gt; console.log(event, port.path)
+hs.usbserial.addWatcher(fn)
+hs.usbserial.removeWatcher(fn)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.usbserial/HSUSBSerialModule.swift#L82" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.usbserial/HSUSBSerialModule.swift:82</a>
+        </div>
+    </div>
+        </main>
+
+        <!-- Right TOC sidebar -->
+        <aside class="toc-sidebar" aria-label="On this page">
+            <div class="toc-label">ON THIS PAGE</div>
+            <nav id="toc-nav"></nav>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNavigation('hs.usbserial');
+            generateTOC();
+            addCopyButtons();
+            initSearch();
+            initTOCObserver();
+            initNavTracking();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSMPCSession - Hammerspoon 2 API</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="highlight.min.js"></script>
+</head>
+<body>
+    <!-- Top header bar -->
+    <header class="top-header">
+        <div class="header-left">
+            <a href="index.html" class="site-logo">Hammerspoon 2</a>
+            <span class="version-badge">API Docs</span>
+        </div>
+        <div class="header-center">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M11.5 7a4.499 4.499 0 11-8.998 0A4.499 4.499 0 0111.5 7zm-.82 4.74a6 6 0 111.06-1.06l3.04 3.04a.75.75 0 11-1.06 1.06L10.68 11.74z"></path>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search properties and methods…" aria-label="Search">
+            <div id="search-results" class="search-results" hidden></div>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2" class="github-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <div class="layout-body">
+        <!-- Left sidebar -->
+        <nav class="sidebar-left" aria-label="Site navigation">
+            <div class="nav-section" id="guides-section">
+                <div class="nav-section-label">GUIDES</div>
+                <div id="guides-nav"></div>
+            </div>
+            <div class="nav-section" id="modules-section">
+                <div class="nav-section-label">MODULES</div>
+                <div id="modules-nav"></div>
+            </div>
+            <div class="nav-section" id="types-section">
+                <div class="nav-section-label">TYPES</div>
+                <div id="types-nav"></div>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="content" id="main-content">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">API Reference</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current">HSMPCSession</span>
+</nav>
+<div class="page-header">
+    <h1>HSMPCSession</h1>
+    <span class="page-badge">Type</span>
+</div>
+
+<div class="module-description"><p>A MultipeerConnectivity session — the CrossMac data plane.</p>
+<p>Obtain via <code>hs.multipeer.session(...)</code>. Call <code>start()</code> to advertise + browse;
+both peers advertise and browse, and one of the two invites the other,
+authenticated by the shared <code>context</code> string. Payloads cross the JS bridge as
+base64 strings (pairs with <code>HSImage.encode</code>).</p>
+</div>
+
+<h2 class="section-heading">Properties</h2>
+    <div class="property" id="peers">
+        <h3><a href="#peers">peers</a></h3>
+        <div class="prop-type">string[]</div>
+        <div class="description"><p>The display names of all currently connected peers.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.multipeer/HSMPCSession.swift#L102" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.multipeer/HSMPCSession.swift:102</a>
+        </div>
+    </div>
+
+<h2 class="section-heading">Methods</h2>
+    <div class="method" id="start">
+        <h3>
+<a href="#start">start() -> None</a>
+        </h3>
+
+        <div class="description"><p>Start advertising and browsing for peers.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">start() -> None</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const s = hs.multipeer.session({ displayName: &#39;controller-MacA&#39; })
+s.start()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.multipeer/HSMPCSession.swift#L41" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.multipeer/HSMPCSession.swift:41</a>
+        </div>
+    </div>
+    <div class="method" id="stop">
+        <h3>
+<a href="#stop">stop() -> None</a>
+        </h3>
+
+        <div class="description"><p>Stop advertising/browsing and disconnect the session. A stopped session never calls
+its callbacks again: register them again before another <code>start()</code>.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">stop() -> None</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const s = hs.multipeer.session({ displayName: &#39;controller-MacA&#39; })
+s.start()
+s.stop()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.multipeer/HSMPCSession.swift#L51" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.multipeer/HSMPCSession.swift:51</a>
+        </div>
+    </div>
+    <div class="method" id="reset">
+        <h3>
+<a href="#reset">reset() -> None</a>
+        </h3>
+
+        <div class="description"><p>Tear down and recreate the underlying session/advertiser/browser, then
+resume if it was started. The JS watchdog calls this to clear a wedged
+AWDL/MPC state.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">reset() -> None</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const s = hs.multipeer.session({ displayName: &#39;controller-MacA&#39; })
+s.start()
+if (s.peers.length === 0) s.reset()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.multipeer/HSMPCSession.swift#L62" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.multipeer/HSMPCSession.swift:62</a>
+        </div>
+    </div>
+    <div class="method" id="onPeer">
+        <h3>
+<a href="#onPeer">onPeer(cb) -> HSMPCSession</a>
+        </h3>
+
+        <div class="description"><p>Register a callback for peer connection-state changes.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">onPeer(cb) -> HSMPCSession</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">cb</span></td>
+    <td class="param-type">(peerName: string, state: &quot;connected&quot; | &quot;connecting&quot; | &quot;disconnected&quot; | &quot;unknown&quot;) =&gt; void</td>
+    <td class="param-desc"><code>function(peerName, state)</code> — state is <code>&quot;connected&quot;</code>, <code>&quot;connecting&quot;</code>, or <code>&quot;disconnected&quot;</code>.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSMPCSession.html">HSMPCSession</a></div>
+        <div class="return-desc">self, for chaining.</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const s = hs.multipeer.session({ displayName: &#39;controller-MacA&#39; })
+s.onPeer((peer, state) =&gt; console.log(peer + &#39; &#39; + state))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.multipeer/HSMPCSession.swift#L72" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.multipeer/HSMPCSession.swift:72</a>
+        </div>
+    </div>
+    <div class="method" id="onReceive">
+        <h3>
+<a href="#onReceive">onReceive(cb) -> HSMPCSession</a>
+        </h3>
+
+        <div class="description"><p>Register a callback for received payloads.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">onReceive(cb) -> HSMPCSession</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">cb</span></td>
+    <td class="param-type">(base64: string, peerName: string) =&gt; void</td>
+    <td class="param-desc"><code>function(base64, peerName)</code> — <code>base64</code> is the received bytes, base64-encoded.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSMPCSession.html">HSMPCSession</a></div>
+        <div class="return-desc">self, for chaining.</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const s = hs.multipeer.session({ displayName: &#39;controller-MacA&#39; })
+s.onReceive((b64, peer) =&gt; { /* decode + use */ })</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.multipeer/HSMPCSession.swift#L82" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.multipeer/HSMPCSession.swift:82</a>
+        </div>
+    </div>
+    <div class="method" id="send">
+        <h3>
+<a href="#send">send(base64, opts) -> boolean</a>
+        </h3>
+
+        <div class="description"><p>Send a payload to all connected peers.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">send(base64, opts) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">base64</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">the payload bytes, base64-encoded.</td>
+</tr>
+<tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">opts</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">object | null</td>
+    <td class="param-desc">How to send it</td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">reliable</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether delivery is guaranteed and ordered. Defaults to <code>true</code></td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc"><code>true</code> if sent to at least one peer; <code>false</code> if there are no peers, the base64 is invalid, or send failed.</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const s = hs.multipeer.session({ displayName: &#39;controller-MacA&#39; })
+s.send(&#39;aGVsbG8=&#39;, { reliable: true })</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.multipeer/HSMPCSession.swift#L94" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.multipeer/HSMPCSession.swift:94</a>
+        </div>
+    </div>
+        </main>
+
+        <!-- Right TOC sidebar -->
+        <aside class="toc-sidebar" aria-label="On this page">
+            <div class="toc-label">ON THIS PAGE</div>
+            <nav id="toc-nav"></nav>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNavigation('HSMPCSession');
+            generateTOC();
+            addCopyButtons();
+            initSearch();
+            initTOCObserver();
+            initNavTracking();
+        });
+    </script>
+</body>
+</html>

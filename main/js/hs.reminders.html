@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hs.reminders - Hammerspoon 2 API</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="highlight.min.js"></script>
+</head>
+<body>
+    <!-- Top header bar -->
+    <header class="top-header">
+        <div class="header-left">
+            <a href="index.html" class="site-logo">Hammerspoon 2</a>
+            <span class="version-badge">API Docs</span>
+        </div>
+        <div class="header-center">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M11.5 7a4.499 4.499 0 11-8.998 0A4.499 4.499 0 0111.5 7zm-.82 4.74a6 6 0 111.06-1.06l3.04 3.04a.75.75 0 11-1.06 1.06L10.68 11.74z"></path>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search properties and methods…" aria-label="Search">
+            <div id="search-results" class="search-results" hidden></div>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2" class="github-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <div class="layout-body">
+        <!-- Left sidebar -->
+        <nav class="sidebar-left" aria-label="Site navigation">
+            <div class="nav-section" id="guides-section">
+                <div class="nav-section-label">GUIDES</div>
+                <div id="guides-nav"></div>
+            </div>
+            <div class="nav-section" id="modules-section">
+                <div class="nav-section-label">MODULES</div>
+                <div id="modules-nav"></div>
+            </div>
+            <div class="nav-section" id="types-section">
+                <div class="nav-section-label">TYPES</div>
+                <div id="types-nav"></div>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="content" id="main-content">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">API Reference</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current">hs.reminders</span>
+</nav>
+<div class="page-header">
+    <h1>hs.reminders</h1>
+    <span class="page-badge">Module</span>
+</div>
+
+<div class="module-description"><p>Module for accessing Reminders.</p>
+<p>Reminders are plain objects, not live ones. A due date is a day (<code>2026-07-14</code>) or a UTC
+instant (<code>2026-07-14T09:00:00Z</code>), in and out.</p>
+</div>
+
+
+<h2 class="section-heading">Object Types</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 0.75rem;">Plain JavaScript objects that this module's methods and properties take or return:</p>
+<div class="property object-type" id="HSReminderListSummary">
+    <h3><a href="#HSReminderListSummary">HSReminderListSummary</a></h3>
+    <div class="description"><p>A Reminder List, from <code>hs.reminders.listReminderLists()</code></p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">id</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The Reminder List&#39;s identifier</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">title</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The Reminder List&#39;s name</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">writable</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether Reminders can be created, completed or deleted in it</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">isDefault</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether new Reminders go to it when no Reminder List is named</td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+<div class="property object-type" id="HSReminderSummary">
+    <h3><a href="#HSReminderSummary">HSReminderSummary</a></h3>
+    <div class="description"><p>A Reminder, as every <code>hs.reminders</code> function returns it</p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">id</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The Reminder&#39;s stable identifier</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">listId</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The identifier of the Reminder List it belongs to</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">listTitle</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The name of that Reminder List</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">title</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The Reminder&#39;s title</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">due</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc">When it is due: a <code>YYYY-MM-DD</code> day, or a UTC instant if it has a time</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">priority</span></td>
+    <td class="param-type">&quot;none&quot; | &quot;low&quot; | &quot;medium&quot; | &quot;high&quot;</td>
+    <td class="param-desc">Its priority</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">notes</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc">Its notes</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">completed</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether it has been completed</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">completionDate</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc">When it was completed, as a UTC instant</td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+<div class="property object-type" id="HSReminderFields">
+    <h3><a href="#HSReminderFields">HSReminderFields</a></h3>
+    <div class="description"><p>The fields of a new Reminder, for <code>hs.reminders.createReminder()</code></p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">list</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc">A Reminder List id or exact title. The default Reminder List when left out</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">title</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The Reminder&#39;s title</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">due</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc">When it is due: a <code>YYYY-MM-DD</code> day, or an ISO 8601 datetime with a UTC offset or <code>Z</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">priority</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">&quot;none&quot; | &quot;low&quot; | &quot;medium&quot; | &quot;high&quot; | null</td>
+    <td class="param-desc">Its priority. Defaults to <code>none</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">notes</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc">Its notes</td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+
+
+<h2 class="section-heading">Properties</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 1.5rem;">This module has no properties.</p>
+
+<h2 class="section-heading">Methods</h2>
+    <div class="method" id="authorizationStatus">
+        <h3><a href="#authorizationStatus">hs.reminders.authorizationStatus() -> &quot;fullAccess&quot; | &quot;denied&quot; | &quot;restricted&quot; | &quot;notDetermined&quot;</a></h3>
+
+        <div class="description"><p>Return the app&#39;s current Reminders authorization status.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.reminders.authorizationStatus() -> &quot;fullAccess&quot; | &quot;denied&quot; | &quot;restricted&quot; | &quot;notDetermined&quot;</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">&quot;fullAccess&quot; | &quot;denied&quot; | &quot;restricted&quot; | &quot;notDetermined&quot;</div>
+        <div class="return-desc">The status</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const status = hs.reminders.authorizationStatus()
+console.log(status)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.reminders/HSRemindersModule.swift#L48" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.reminders/HSRemindersModule.swift:48</a>
+        </div>
+    </div>
+    <div class="method" id="listReminderLists">
+        <h3><a href="#listReminderLists">hs.reminders.listReminderLists() -> HSReminderListSummary[]</a></h3>
+
+        <div class="description"><p>List the Reminder Lists available for Reminders.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.reminders.listReminderLists() -> HSReminderListSummary[]</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="hs.reminders.html#HSReminderListSummary">HSReminderListSummary</a>[]</div>
+        <div class="return-desc">Reminder List summaries containing <code>id</code>, <code>title</code>, <code>writable</code>, and <code>isDefault</code></div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">for (const list of hs.reminders.listReminderLists()) {
+  console.log(list.title, list.id)
+}</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.reminders/HSRemindersModule.swift#L58" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.reminders/HSRemindersModule.swift:58</a>
+        </div>
+    </div>
+    <div class="method" id="listReminders">
+        <h3><a href="#listReminders">hs.reminders.listReminders(list, completed) -> Promise&lt;HSReminderSummary[]&gt;</a></h3>
+
+        <div class="description"><p>List Reminders in a Reminder List, filtered by completion state.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.reminders.listReminders(list, completed) -> Promise&lt;HSReminderSummary[]&gt;</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">list</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">A Reminder List id or exact title. Omit it to use the default Reminder List.</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">completed</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"><code>true</code> for completed Reminders or <code>false</code> for incomplete Reminders. Defaults to <code>false</code>.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Promise&lt;<a href="hs.reminders.html#HSReminderSummary">HSReminderSummary</a>[]&gt;</div>
+        <div class="return-desc">A Promise resolving to Reminder summaries</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const outstanding = await hs.reminders.listReminders(&#39;Work&#39;)
+const completed = await hs.reminders.listReminders(&#39;Work&#39;, true)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.reminders/HSRemindersModule.swift#L70" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.reminders/HSRemindersModule.swift:70</a>
+        </div>
+    </div>
+    <div class="method" id="createReminder">
+        <h3><a href="#createReminder">hs.reminders.createReminder(options) -> HSReminderSummary | null</a></h3>
+
+        <div class="description"><p>Create a Reminder.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.reminders.createReminder(options) -> HSReminderSummary | null</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">options</span></td>
+    <td class="param-type"><a href="hs.reminders.html#HSReminderFields">HSReminderFields</a></td>
+    <td class="param-desc">An object containing the Reminder fields</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="hs.reminders.html#HSReminderSummary">HSReminderSummary</a> | null</div>
+        <div class="return-desc">The created Reminder summary, or <code>null</code> after throwing a JavaScript error</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const reminder = hs.reminders.createReminder({
+  list: &#39;Work&#39;,
+  title: &#39;Submit expenses&#39;,
+  due: &#39;2026-07-14&#39;,
+  priority: &#39;high&#39;
+})</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.reminders/HSRemindersModule.swift#L84" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.reminders/HSRemindersModule.swift:84</a>
+        </div>
+    </div>
+    <div class="method" id="completeReminder">
+        <h3><a href="#completeReminder">hs.reminders.completeReminder(id) -> HSReminderSummary | null</a></h3>
+
+        <div class="description"><p>Mark a Reminder complete.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.reminders.completeReminder(id) -> HSReminderSummary | null</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">id</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The Reminder&#39;s stable identifier</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="hs.reminders.html#HSReminderSummary">HSReminderSummary</a> | null</div>
+        <div class="return-desc">The completed Reminder summary, or <code>null</code> after throwing a JavaScript error</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const completed = hs.reminders.completeReminder(reminder.id)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.reminders/HSRemindersModule.swift#L93" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.reminders/HSRemindersModule.swift:93</a>
+        </div>
+    </div>
+    <div class="method" id="deleteReminder">
+        <h3><a href="#deleteReminder">hs.reminders.deleteReminder(id) -> boolean</a></h3>
+
+        <div class="description"><p>Delete a Reminder.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.reminders.deleteReminder(id) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">id</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The Reminder&#39;s stable identifier</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc"><code>true</code> when the Reminder was deleted, or <code>false</code> after throwing a JavaScript error</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.reminders.deleteReminder(reminder.id)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.reminders/HSRemindersModule.swift#L102" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.reminders/HSRemindersModule.swift:102</a>
+        </div>
+    </div>
+        </main>
+
+        <!-- Right TOC sidebar -->
+        <aside class="toc-sidebar" aria-label="On this page">
+            <div class="toc-label">ON THIS PAGE</div>
+            <nav id="toc-nav"></nav>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNavigation('hs.reminders');
+            generateTOC();
+            addCopyButtons();
+            initSearch();
+            initTOCObserver();
+            initNavTracking();
+        });
+    </script>
+</body>
+</html>

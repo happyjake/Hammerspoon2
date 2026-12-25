@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hs.switcher - Hammerspoon 2 API</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="highlight.min.js"></script>
+</head>
+<body>
+    <!-- Top header bar -->
+    <header class="top-header">
+        <div class="header-left">
+            <a href="index.html" class="site-logo">Hammerspoon 2</a>
+            <span class="version-badge">API Docs</span>
+        </div>
+        <div class="header-center">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M11.5 7a4.499 4.499 0 11-8.998 0A4.499 4.499 0 0111.5 7zm-.82 4.74a6 6 0 111.06-1.06l3.04 3.04a.75.75 0 11-1.06 1.06L10.68 11.74z"></path>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search properties and methods…" aria-label="Search">
+            <div id="search-results" class="search-results" hidden></div>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2" class="github-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <div class="layout-body">
+        <!-- Left sidebar -->
+        <nav class="sidebar-left" aria-label="Site navigation">
+            <div class="nav-section" id="guides-section">
+                <div class="nav-section-label">GUIDES</div>
+                <div id="guides-nav"></div>
+            </div>
+            <div class="nav-section" id="modules-section">
+                <div class="nav-section-label">MODULES</div>
+                <div id="modules-nav"></div>
+            </div>
+            <div class="nav-section" id="types-section">
+                <div class="nav-section-label">TYPES</div>
+                <div id="types-nav"></div>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="content" id="main-content">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">API Reference</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current">hs.switcher</span>
+</nav>
+<div class="page-header">
+    <h1>hs.switcher</h1>
+    <span class="page-badge">Module</span>
+</div>
+
+<div class="module-description"><p>A replacement for the Cmd-Tab application switcher, opened by pressing ctrl twice.</p>
+<p>The picker lists the running applications, most recently used first, each with its windows
+and, if you supply them, its browser tabs. It is drawn and driven natively, from a list of
+windows kept up to date in the background, so it opens at once however many applications
+are running.</p>
+</div>
+
+
+<h2 class="section-heading">Object Types</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 0.75rem;">Plain JavaScript objects that this module's methods and properties take or return:</p>
+<div class="property object-type" id="HSSwitcherTabRow">
+    <h3><a href="#HSSwitcherTabRow">HSSwitcherTabRow</a></h3>
+    <div class="description"><p>A browser tab for the picker to list under its browser</p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">bundleID</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The bundle identifier of the browser the tab is open in</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">title</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The tab&#39;s title</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">url</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The tab&#39;s address, shown when the title is empty. Defaults to <code>&quot;&quot;</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">windowIndex</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The browser&#39;s own index of the window the tab is in. Defaults to <code>1</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">tabIndex</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The tab&#39;s index within that window. Defaults to <code>1</code></td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+<div class="property object-type" id="HSSwitcherSelection">
+    <h3><a href="#HSSwitcherSelection">HSSwitcherSelection</a></h3>
+    <div class="description"><p>What was picked, passed to <code>onCommit</code></p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">kind</span></td>
+    <td class="param-type">&quot;window&quot; | &quot;tab&quot;</td>
+    <td class="param-desc"><code>&quot;window&quot;</code> for an application or one of its windows, <code>&quot;tab&quot;</code> for a browser tab</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">appName</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The application&#39;s name</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">appPid</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The application&#39;s process ID</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">windowTitle</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc">For <code>&quot;window&quot;</code>: the window&#39;s title, or null if the application was picked without a window</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">windowID</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number | null</td>
+    <td class="param-desc">For <code>&quot;window&quot;</code>: the picker&#39;s own number for the window (not an ID any other module knows), or null without a window</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">bundleID</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc">For <code>&quot;tab&quot;</code>: the browser&#39;s bundle identifier</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">tabTitle</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">For <code>&quot;tab&quot;</code>: the tab&#39;s title</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">url</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">For <code>&quot;tab&quot;</code>: the tab&#39;s address</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">tabWindowIndex</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">For <code>&quot;tab&quot;</code>: the <code>windowIndex</code> the tab&#39;s row was given with</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">tabIndex</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">For <code>&quot;tab&quot;</code>: the <code>tabIndex</code> the tab&#39;s row was given with</td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+
+
+<h2 class="section-heading">Properties</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 1.5rem;">This module has no properties.</p>
+
+<h2 class="section-heading">Methods</h2>
+    <div class="method" id="enable">
+        <h3><a href="#enable">hs.switcher.enable(options) -> object</a></h3>
+
+        <div class="description"><p>Turn the switcher on. From then on, pressing ctrl twice opens the picker.</p>
+<p>With the picker open, hold ctrl and press tab (shift-tab to go back), or press ← and →,
+to move between applications, and ↑ and ↓ to move through every row. Return switches to
+the selected row, and so does letting go of ctrl after ctrl-tab, <code>commitDelayMs</code> later.
+Escape closes the picker, and it closes by itself after 15 seconds.</p>
+<p>Typing filters the rows by application name, window title and tab title, selecting the
+best match: a tab first, then a window, then an application. Chinese text also matches
+by its pinyin, and the keyboard is switched to a Latin input source when you start
+typing. While filtering, tab closes the picker and passes what you typed to <code>onHandoff</code>.</p>
+<p>Picking a window raises it and activates its application. Picking a browser tab only
+calls <code>onCommit</code>: bringing the tab forward is up to you.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.switcher.enable(options) -> object</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">options</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">object</td>
+    <td class="param-desc">How the switcher behaves</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">commitDelayMs</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">How long after ctrl is let go the selected row is switched to, in milliseconds. Defaults to <code>250</code></td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">filterPlaceholder</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The text shown in the filter field while it is empty. Defaults to <code>&quot;Type to filter…&quot;</code></td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">onCommit</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">(selection: <a href="hs.switcher.html#HSSwitcherSelection">HSSwitcherSelection</a>) =&gt; void</td>
+    <td class="param-desc">Called after a row was picked and the picker has closed</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">onHandoff</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">(handoff: {query: string}) =&gt; void</td>
+    <td class="param-desc">Called with the filter text when tab is pressed while filtering, after the picker has closed. Use it to offer applications that aren&#39;t running</td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">tabsProvider</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">() =&gt; <a href="hs.switcher.html#HSSwitcherTabRow">HSSwitcherTabRow</a>[]</td>
+    <td class="param-desc">Called each time the picker opens, for the browser tabs to list. The picker waits for it, so return what you already know and send anything newer with <code>updateTabs()</code></td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">object</div>
+        <div class="return-desc">An object with <code>disable</code> if the switcher was turned on, or with <code>error</code> if it could not be</div>
+        <table class="params-table returns-table">
+            <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">disable</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">() =&gt; void</td>
+    <td class="param-desc">Turns this switcher off again</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">error</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">Why the switcher wasn&#39;t turned on: <code>&quot;accessibility&quot;</code> if Hammerspoon doesn&#39;t have the Accessibility permission</td>
+</tr>
+
+            </tbody>
+        </table>
+
+
+        <div class="card-section-label">Notes</div>
+        <div class="note">Needs the Accessibility permission.</div>
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const switcher = hs.switcher.enable({
+    onCommit: (selection) =&gt; console.log(`switched to ${selection.appName}`),
+    onHandoff: (handoff) =&gt; console.log(`not running: ${handoff.query}`)
+})
+if (switcher.error) {
+    console.log(`switcher unavailable: ${switcher.error}`)
+}
+// later
+switcher.disable()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.switcher/HSSwitcherModule.swift#L78" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.switcher/HSSwitcherModule.swift:78</a>
+        </div>
+    </div>
+    <div class="method" id="updateTabs">
+        <h3><a href="#updateTabs">hs.switcher.updateTabs(rows) -> boolean</a></h3>
+
+        <div class="description"><p>Replace the browser tabs listed in the picker while it is open</p>
+<p>This is the other half of <code>tabsProvider</code>: the provider returns the tabs it already
+knows straight away, then looks again and passes the result here, so a tab that was
+closed disappears from the open picker. A browser with no rows in <code>rows</code> loses its
+tabs. The selection moves to the best match of the filter, or stays within the rows
+that are left.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.switcher.updateTabs(rows) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">rows</span></td>
+    <td class="param-type"><a href="hs.switcher.html#HSSwitcherTabRow">HSSwitcherTabRow</a>[]</td>
+    <td class="param-desc">Every tab to list, for all browsers</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if the picker was open and took the rows, false if it wasn&#39;t open</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const tabs = [{ bundleID: &#39;com.apple.Safari&#39;, title: &#39;Hammerspoon&#39;, url: &#39;https://www.hammerspoon.org/&#39;, windowIndex: 1, tabIndex: 2 }]
+const switcher = hs.switcher.enable({ tabsProvider: () =&gt; tabs })
+// later, once you have looked at the browser again
+hs.switcher.updateTabs(tabs)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.switcher/HSSwitcherModule.swift#L96" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.switcher/HSSwitcherModule.swift:96</a>
+        </div>
+    </div>
+        </main>
+
+        <!-- Right TOC sidebar -->
+        <aside class="toc-sidebar" aria-label="On this page">
+            <div class="toc-label">ON THIS PAGE</div>
+            <nav id="toc-nav"></nav>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNavigation('hs.switcher');
+            generateTOC();
+            addCopyButtons();
+            initSearch();
+            initTOCObserver();
+            initNavTracking();
+        });
+    </script>
+</body>
+</html>

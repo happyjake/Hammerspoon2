@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hs.memory - Hammerspoon 2 API</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="highlight.min.js"></script>
+</head>
+<body>
+    <!-- Top header bar -->
+    <header class="top-header">
+        <div class="header-left">
+            <a href="index.html" class="site-logo">Hammerspoon 2</a>
+            <span class="version-badge">API Docs</span>
+        </div>
+        <div class="header-center">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M11.5 7a4.499 4.499 0 11-8.998 0A4.499 4.499 0 0111.5 7zm-.82 4.74a6 6 0 111.06-1.06l3.04 3.04a.75.75 0 11-1.06 1.06L10.68 11.74z"></path>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search properties and methods…" aria-label="Search">
+            <div id="search-results" class="search-results" hidden></div>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2" class="github-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <div class="layout-body">
+        <!-- Left sidebar -->
+        <nav class="sidebar-left" aria-label="Site navigation">
+            <div class="nav-section" id="guides-section">
+                <div class="nav-section-label">GUIDES</div>
+                <div id="guides-nav"></div>
+            </div>
+            <div class="nav-section" id="modules-section">
+                <div class="nav-section-label">MODULES</div>
+                <div id="modules-nav"></div>
+            </div>
+            <div class="nav-section" id="types-section">
+                <div class="nav-section-label">TYPES</div>
+                <div id="types-nav"></div>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="content" id="main-content">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">API Reference</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current">hs.memory</span>
+</nav>
+<div class="page-header">
+    <h1>hs.memory</h1>
+    <span class="page-badge">Module</span>
+</div>
+
+<div class="module-description"><p>Inspect the current process&#39;s memory and explicitly request garbage collection
+and allocator relief. Loading this module does not collect or release memory.</p>
+</div>
+
+
+<h2 class="section-heading">Object Types</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 0.75rem;">Plain JavaScript objects that this module's methods and properties take or return:</p>
+<div class="property object-type" id="HSMemoryMallocZone">
+    <h3><a href="#HSMemoryMallocZone">HSMemoryMallocZone</a></h3>
+    <div class="description"><p>One malloc zone&#39;s counters</p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">name</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The zone&#39;s name, or <code>unnamed</code>. Several zones can share a name</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">sizeInUse</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Bytes in blocks that are allocated</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">sizeAllocated</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Bytes the zone has reserved for blocks</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">blocksInUse</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">How many blocks are allocated</td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+<div class="property object-type" id="HSMemoryMallocStats">
+    <h3><a href="#HSMemoryMallocStats">HSMemoryMallocStats</a></h3>
+    <div class="description"><p>The counters of every malloc zone in the process, added up</p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">sizeInUse</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Bytes in blocks that are allocated</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">sizeAllocated</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Bytes the zones have reserved for blocks</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">blocksInUse</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">How many blocks are allocated</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">zones</span></td>
+    <td class="param-type"><a href="hs.memory.html#HSMemoryMallocZone">HSMemoryMallocZone</a>[]</td>
+    <td class="param-desc">Each zone&#39;s own counters</td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+<div class="property object-type" id="HSMemoryJSStats">
+    <h3><a href="#HSMemoryJSStats">HSMemoryJSStats</a></h3>
+    <div class="description"><p>JavaScriptCore&#39;s figures for the calling context&#39;s VM</p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">heapSize</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Bytes of live JavaScript objects</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">heapCapacity</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Bytes the heap has reserved</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">extraMemorySize</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Bytes of native memory that JavaScript objects have reported holding</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">objectCount</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">How many JavaScript objects are alive</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">protectedObjectCount</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">How many of them native code protects from collection</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">globalObjectCount</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">How many global objects are alive</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">protectedGlobalObjectCount</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">How many of them native code protects from collection</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">objectTypeCounts</span></td>
+    <td class="param-type">Record&lt;string, number&gt;</td>
+    <td class="param-desc">How many objects of each type are alive, by type name</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">protectedObjectTypeCounts</span></td>
+    <td class="param-type">Record&lt;string, number&gt;</td>
+    <td class="param-desc">The same for protected objects. Empty when JavaScriptCore does not report it</td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+<div class="property object-type" id="HSMemoryStats">
+    <h3><a href="#HSMemoryStats">HSMemoryStats</a></h3>
+    <div class="description"><p>What the process holds, from <code>hs.memory.stats()</code>. All sizes are bytes</p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">footprint</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The process&#39;s physical footprint, which is what Activity Monitor shows as Memory</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">footprintPeak</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The largest the footprint has been, when the kernel reports it</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">malloc</span></td>
+    <td class="param-type"><a href="hs.memory.html#HSMemoryMallocStats">HSMemoryMallocStats</a></td>
+    <td class="param-desc">The malloc zones&#39; counters</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">js</span></td>
+    <td class="param-type"><a href="hs.memory.html#HSMemoryJSStats">HSMemoryJSStats</a> | null</td>
+    <td class="param-desc">JavaScriptCore&#39;s figures, or <code>null</code> when it does not report them</td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+<div class="property object-type" id="HSMemoryReliefOptions">
+    <h3><a href="#HSMemoryReliefOptions">HSMemoryReliefOptions</a></h3>
+    <div class="description"><p>Which treatments <code>hs.memory.relieve()</code> applies</p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">gc</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Run a full, synchronous JavaScript garbage collection. Defaults to <code>true</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">malloc</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Ask malloc to give freed pages back to the system. Defaults to <code>true</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">shrink</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Ask JavaScriptCore to shrink its footprint, dropping compiled code. Defaults to <code>false</code></td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+<div class="property object-type" id="HSMemoryRelief">
+    <h3><a href="#HSMemoryRelief">HSMemoryRelief</a></h3>
+    <div class="description"><p>What <code>hs.memory.relieve()</code> did. Footprints and released memory are bytes, timings are milliseconds</p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">footprintBefore</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The footprint before anything was done</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">footprintAfterGC</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The footprint after the garbage collection</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">footprintAfter</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The footprint after every treatment was requested</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">mallocReleased</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">How much malloc says it released, or <code>0</code> if it was not asked</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">gcMs</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">How long the garbage collection took, or <code>0</code> if it was skipped</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">reliefMs</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">How long malloc took, or <code>0</code> if it was not asked</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">shrinkAvailable</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether JavaScriptCore can shrink its footprint. Only present with <code>shrink: true</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">shrinkMs</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">How long the request to shrink took. Only present with <code>shrink: true</code></td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+
+
+<h2 class="section-heading">Properties</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 1.5rem;">This module has no properties.</p>
+
+<h2 class="section-heading">Methods</h2>
+    <div class="method" id="stats">
+        <h3><a href="#stats">hs.memory.stats() -> HSMemoryStats</a></h3>
+
+        <div class="description"><p>Returns a snapshot of process, malloc, and JavaScript heap memory.</p>
+<p>All sizes are bytes. <code>footprint</code> is task_vm_info&#39;s phys_footprint;
+<code>footprintPeak</code> is included when the kernel supplies its peak ledger.
+<code>malloc</code> contains <code>sizeInUse</code>, <code>sizeAllocated</code>, <code>blocksInUse</code>, and <code>zones</code>.
+The zones array has objects with <code>name</code> and those same three counters. Totals sum
+every registered malloc zone, including zones with duplicate names.
+<code>js</code> contains <code>heapSize</code>, <code>heapCapacity</code>, <code>extraMemorySize</code>, <code>objectCount</code>,
+<code>protectedObjectCount</code>, <code>globalObjectCount</code>, <code>protectedGlobalObjectCount</code>,
+and the name-to-count maps <code>objectTypeCounts</code> and <code>protectedObjectTypeCounts</code>.
+The protected type map is empty when JSC does not provide it. <code>js</code> is null
+if its private statistics symbol is unavailable. JSC figures cover the
+calling context&#39;s VM; process and malloc figures cover the entire process.
+Sampling itself allocates memory; the counters are not an atomic snapshot.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.memory.stats() -> HSMemoryStats</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="hs.memory.html#HSMemoryStats">HSMemoryStats</a></div>
+        <div class="return-desc">A plain object containing <code>footprint</code>, optional <code>footprintPeak</code>, <code>malloc</code>, and <code>js</code>. Throws if task or malloc statistics cannot be read.</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(JSON.stringify(hs.memory.stats()))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.memory/HSMemoryModule.swift#L75" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.memory/HSMemoryModule.swift:75</a>
+        </div>
+    </div>
+    <div class="method" id="relieve">
+        <h3><a href="#relieve">hs.memory.relieve(opts) -> HSMemoryRelief</a></h3>
+
+        <div class="description"><p>Runs synchronous full JavaScript GC, then requests maximal malloc relief.</p>
+<p>GC and malloc relief default to true. GC runs on the calling JS thread.
+Skipping it leaves <code>gcMs</code> zero, and skipping malloc relief leaves
+<code>mallocReleased</code> and <code>reliefMs</code> zero. Timings are in
+milliseconds; footprints and released memory are bytes. Footprints are
+measured immediately before, after GC, and after all requests, even when
+a treatment is skipped. JSC releases pages asynchronously, so footprints
+need not decrease. This call does not wait for those pages to be returned.</p>
+<p>Set <code>shrink: true</code> to also request JavaScriptCore&#39;s private
+<code>shrinkFootprintWhenIdle</code> SPI on the calling context&#39;s VM and JS thread.
+Shrink defaults to false. Only request it at idle: it drops cached JIT code
+and bytecode, performs a full GC, and asks the WebKit allocator to release
+free pages. The next hot path must re-tier its JIT code. Shrink performs its
+own GC even when <code>gc: false</code>; that flag controls only the separate initial GC.
+JSC defers shrinking until the current JS stack unwinds, so <code>shrinkMs</code>
+measures only the request call, not deferred work. Sample <code>stats()</code> later
+to observe reclamation. If the SPI is missing, shrink is a no-op with
+<code>shrinkAvailable: false</code> and <code>shrinkMs: 0</code>.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.memory.relieve(opts) -> HSMemoryRelief</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">opts</span> <span class="param-optional">optional</span></td>
+    <td class="param-type"><a href="hs.memory.html#HSMemoryReliefOptions">HSMemoryReliefOptions</a> | null</td>
+    <td class="param-desc">Optional treatment flags; omitted, undefined, or null uses GC and malloc relief, without shrinking. Anything else that is not an object throws.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="hs.memory.html#HSMemoryRelief">HSMemoryRelief</a></div>
+        <div class="return-desc">A plain object with <code>footprintBefore</code>, <code>footprintAfterGC</code>, <code>footprintAfter</code>, <code>mallocReleased</code>, <code>gcMs</code>, and <code>reliefMs</code>. Only <code>shrink: true</code> adds <code>shrinkAvailable</code> (whether the VM supports the SPI) and <code>shrinkMs</code>. Throws if a footprint cannot be read.</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(JSON.stringify(hs.memory.relieve({gc: false})))
+// During an idle period; inspect stats again after this JS stack returns.
+console.log(JSON.stringify(hs.memory.relieve({gc: true, malloc: false, shrink: true})))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.memory/HSMemoryModule.swift#L105" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.memory/HSMemoryModule.swift:105</a>
+        </div>
+    </div>
+        </main>
+
+        <!-- Right TOC sidebar -->
+        <aside class="toc-sidebar" aria-label="On this page">
+            <div class="toc-label">ON THIS PAGE</div>
+            <nav id="toc-nav"></nav>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNavigation('hs.memory');
+            generateTOC();
+            addCopyButtons();
+            initSearch();
+            initTOCObserver();
+            initNavTracking();
+        });
+    </script>
+</body>
+</html>
